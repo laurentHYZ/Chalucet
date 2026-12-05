@@ -99,6 +99,14 @@
   .langs button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
   .langs button[aria-pressed="true"]{opacity:1;font-weight:600;border-bottom-color:currentColor}
   .langs .sep{width:1px;height:11px;background:currentColor;opacity:.32}
+  .langs svg{flex:none;opacity:.9;margin-right:.15rem}
+  .langs--foot{
+    align-self:flex-start;color:rgba(239,233,221,.8);
+    background:rgba(255,255,255,.05);border-color:rgba(239,233,221,.28);
+    padding:.42rem .85rem
+  }
+  .langs--foot button{opacity:.66}
+  .langs--foot button[aria-pressed="true"]{color:#fff}
   .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--terra);z-index:101;transition:width .1s linear}
 
   /* ---------- HERO ---------- */
@@ -447,6 +455,7 @@
   </nav>
   <div class="nav-end">
     <div class="langs" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 2.4 15.4 0 18M12 3c-2.4 2.6-2.4 15.4 0 18"/></svg>
       <button type="button" data-lang="fr" aria-pressed="true" title="Français" lang="fr">FR</button>
       <span class="sep" aria-hidden="true"></span>
       <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">EN</button>
@@ -717,6 +726,15 @@
     <p class="credits" data-i18n="foot.credits">Page de présentation non officielle, réalisée à partir d’informations publiques. Photographies : © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.</p>
     <p class="design" data-i18n="foot.design">Design &amp; direction artistique · <strong>Laurent Pinson</strong></p>
     <p data-i18n="foot.copy">© <span id="year">2026</span> · Fait avec soin à Toulon</p>
+    <div class="langs langs--foot" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
+      <button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+    </div>
   </div>
 </footer>
 
