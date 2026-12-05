@@ -7,6 +7,11 @@
 <meta name="description" content="La médiathèque Chalucet, troisième lieu culturel au cœur de Toulon : 4 800 m², un patrimoine hospitalier réinventé par Corinne Vezzoni, un jardin de 20 000 m², des collections et des espaces pour tous.">
 <meta name="author" content="Laurent Pinson">
 <meta name="theme-color" content="#f6f2ea">
+<link rel="alternate" hreflang="fr" href="?lang=fr">
+<link rel="alternate" hreflang="en" href="?lang=en">
+<link rel="alternate" hreflang="ru" href="?lang=ru">
+<link rel="alternate" hreflang="zh" href="?lang=zh">
+<link rel="alternate" hreflang="x-default" href="?lang=fr">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,7 +28,7 @@
     --gold:#c2a163;
     --line:rgba(25,24,20,.16);
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
     --ease:cubic-bezier(.22,.68,.16,1);
     --pad:clamp(1.25rem,5vw,6rem);
   }
@@ -44,7 +49,7 @@
   /* ---------- NAV ---------- */
   .nav{
     position:fixed;inset:0 0 auto 0;z-index:100;
-    display:flex;align-items:center;justify-content:space-between;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
     padding:1.1rem var(--pad);
     transition:background .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease), color .4s;
     color:#fff;
@@ -75,6 +80,17 @@
   .nav a.lnk:hover::after,.nav a.lnk.active::after{width:100%}
   .nav a.lnk.active{opacity:1}
   .nav-toggle{display:none;background:none;border:0;color:inherit;font:inherit;letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;cursor:pointer;padding:.4rem}
+  .nav-end{display:flex;align-items:center;gap:1.2rem;flex:none}
+  .langs{display:flex;align-items:center;gap:.5rem;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  .langs button{
+    background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;
+    cursor:pointer;padding:.3rem 0;opacity:.5;border-bottom:1px solid transparent;
+    transition:opacity .3s,border-color .3s
+  }
+  .langs button:hover{opacity:.85}
+  .langs button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+  .langs button[aria-pressed="true"]{opacity:1;border-bottom-color:currentColor}
+  .langs .sep{width:1px;height:10px;background:currentColor;opacity:.25}
   .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--terra);z-index:101;transition:width .1s linear}
 
   /* ---------- HERO ---------- */
@@ -148,6 +164,10 @@
     font-family:var(--serif);float:left;font-size:3.6em;line-height:.78;
     padding:.09em .12em 0 0;color:var(--terra);font-weight:400
   }
+  html[lang="zh"] .drop::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
+  html[lang="ru"] .eyebrow,
+  html[lang="ru"] .label,
+  html[lang="ru"] .nav a.lnk{letter-spacing:.1em}
   .btn{
     display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;
     font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
@@ -287,8 +307,8 @@
     transition:background .3s
   }
   .hours li.today{background:rgba(168,78,44,.07);box-shadow:inset 2px 0 0 var(--terra);padding-left:1rem}
-  .hours li.today .d::after{
-    content:" · aujourd’hui";font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)
+  .hours li.today .d .today-badge{
+    font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra)
   }
   .hours .d{letter-spacing:.02em}
   .hours .h{font-variant-numeric:tabular-nums;color:var(--ink-soft)}
@@ -356,8 +376,7 @@
     .gal-grid .b{aspect-ratio:16/10}
     .arch-media .stamp{left:0;bottom:0}
   }
-  @media(max-width:760px){
-    body{font-size:16px}
+  @media(max-width:900px){
     .nav ul{
       position:absolute;top:100%;left:0;right:0;background:var(--paper);
       flex-direction:column;gap:0;padding:0 1.4rem;max-height:0;overflow:hidden;
@@ -366,6 +385,11 @@
     .nav ul.open{max-height:340px;padding:1rem 1.4rem 1.4rem}
     .nav ul li a.lnk{color:var(--ink);display:block;padding:.8rem 0;font-size:.78rem}
     .nav-toggle{display:block}
+  }
+  @media(max-width:760px){
+    body{font-size:16px}
+    .nav-end{gap:.9rem}
+    .langs{gap:.4rem;font-size:.62rem;letter-spacing:.1em}
     .hero h1{font-size:clamp(2.9rem,14vw,4.6rem)}
     .hero-foot{flex-direction:column;align-items:flex-start;gap:1.2rem}
     .stats .row{grid-template-columns:1fr 1fr}
@@ -382,36 +406,47 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu</a>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="Médiathèque Chalucet, accueil">
+  <a class="brand" href="#top" data-i18n-aria="nav.home" aria-label="Médiathèque Chalucet, accueil">
     <span class="mark">MC</span>
     <span>Chalucet</span>
   </a>
-  <nav aria-label="Navigation principale">
+  <nav aria-label="Navigation principale" data-i18n-aria="nav.primary">
     <ul id="menu">
-      <li><a class="lnk" href="#lieu">Le lieu</a></li>
-      <li><a class="lnk" href="#architecture">Architecture</a></li>
-      <li><a class="lnk" href="#espaces">Espaces</a></li>
-      <li><a class="lnk" href="#pratique">Pratique</a></li>
+      <li><a class="lnk" href="#lieu" data-i18n="nav.lieu">Le lieu</a></li>
+      <li><a class="lnk" href="#architecture" data-i18n="nav.architecture">Architecture</a></li>
+      <li><a class="lnk" href="#espaces" data-i18n="nav.espaces">Espaces</a></li>
+      <li><a class="lnk" href="#pratique" data-i18n="nav.pratique">Pratique</a></li>
     </ul>
   </nav>
-  <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="nav-end">
+    <div class="langs" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
+      <button type="button" data-lang="fr" aria-pressed="true" title="Français" lang="fr">FR</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="en" aria-pressed="false" title="English" lang="en">EN</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="ru" aria-pressed="false" title="Русский" lang="ru">RU</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="zh" aria-pressed="false" title="中文" lang="zh">中文</button>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
+  </div>
 </header>
 
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="bg" id="heroBg" role="img" aria-label="La médiathèque Chalucet au crépuscule, entre la façade contemporaine en béton blanc et la chapelle néoclassique"></div>
+    <div class="bg" id="heroBg" role="img" data-i18n-aria="hero.alt" aria-label="La médiathèque Chalucet au crépuscule, entre la façade contemporaine en béton blanc et la chapelle néoclassique"></div>
     <div class="hero-inner">
-      <p class="eyebrow">Toulon · Quartier de la Créativité et de la Connaissance</p>
-      <h1>Médiathèque<br><em>Chalucet</em></h1>
-      <p class="lede">Un troisième lieu au cœur de la ville, où le patrimoine hospitalier rencontre l’architecture contemporaine — et où l’on vient autant pour lire que pour rester.</p>
+      <p class="eyebrow" data-i18n="hero.eyebrow">Toulon · Quartier de la Créativité et de la Connaissance</p>
+      <h1 data-i18n="hero.title">Médiathèque<br><em>Chalucet</em></h1>
+      <p class="lede" data-i18n="hero.lede">Un troisième lieu au cœur de la ville, où le patrimoine hospitalier rencontre l’architecture contemporaine — et où l’on vient autant pour lire que pour rester.</p>
       <div class="hero-foot">
-        <p class="tag"><span class="dot"></span> Ouverte depuis janvier 2020 · 5 rue Chalucet</p>
-        <a class="scroll-cue" href="#lieu">Découvrir <i aria-hidden="true"></i></a>
+        <p class="tag"><span class="dot"></span> <span data-i18n="hero.tag">Ouverte depuis janvier 2020 · 5 rue Chalucet</span></p>
+        <a class="scroll-cue" href="#lieu"><span data-i18n="hero.cta">Découvrir</span> <i aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -421,64 +456,64 @@
     <div class="wrap">
       <div class="intro-grid">
         <div class="reveal">
-          <p class="label">Le lieu</p>
-          <h2>Une bibliothèque<br>qui se traverse<br><em>comme une ville</em></h2>
+          <p class="label" data-i18n="intro.label">Le lieu</p>
+          <h2 data-i18n="intro.title">Une bibliothèque<br>qui se traverse<br><em>comme une ville</em></h2>
           <div class="body drop">
-            <p>Sur les hauteurs du centre-ville, là où se dressait autrefois l’hôpital de la Charité, la médiathèque Chalucet occupe une ancienne friche hospitalière de 3,5 hectares devenue l’un des quartiers les plus vivants de Toulon.</p>
-            <p>Autour d’elle : l’École supérieure d’art et de design, Kedge Business School, l’école Camondo, un incubateur numérique, des logements, des bureaux — et le jardin Alexandre&nbsp;1<sup>er</sup>, poumon vert de 20&nbsp;000&nbsp;m². La médiathèque est le point de rencontre de tout cela.</p>
-            <p>Conçue comme un <strong>third place</strong> à la française, elle ne se limite pas au prêt de documents : on y travaille, on y joue, on y regarde des films, on y écoute des conférences, on y boit un café face aux arbres.</p>
+            <p data-i18n="intro.p1">Sur les hauteurs du centre-ville, là où se dressait autrefois l’hôpital de la Charité, la médiathèque Chalucet occupe une ancienne friche hospitalière de 3,5 hectares devenue l’un des quartiers les plus vivants de Toulon.</p>
+            <p data-i18n="intro.p2">Autour d’elle : l’École supérieure d’art et de design, Kedge Business School, l’école Camondo, un incubateur numérique, des logements, des bureaux — et le jardin Alexandre&nbsp;1<sup>er</sup>, poumon vert de 20&nbsp;000&nbsp;m². La médiathèque est le point de rencontre de tout cela.</p>
+            <p data-i18n="intro.p3">Conçue comme un <strong>third place</strong> à la française, elle ne se limite pas au prêt de documents : on y travaille, on y joue, on y regarde des films, on y écoute des conférences, on y boit un café face aux arbres.</p>
           </div>
           <blockquote class="intro-quote">
-            « Un lieu où l’on entre pour un livre et où l’on reste pour l’atmosphère. »
-            <footer>— L’esprit du troisième lieu</footer>
+            <span data-i18n="intro.quote">« Un lieu où l’on entre pour un livre et où l’on reste pour l’atmosphère. »</span>
+            <footer data-i18n="intro.quoteBy">— L’esprit du troisième lieu</footer>
           </blockquote>
         </div>
         <div class="intro-media reveal d2">
           <div class="frame">
-            <img src="img/ext-3.jpg" alt="Atrium intérieur de la médiathèque : verrières, passerelles, bois clair et suspensions blanches">
+            <img src="img/ext-3.jpg" data-i18n-aria="intro.alt" alt="Atrium intérieur de la médiathèque : verrières, passerelles, bois clair et suspensions blanches">
           </div>
-          <p class="cap">L’atrium · un puits de lumière traversant les trois niveaux</p>
+          <p class="cap" data-i18n="intro.cap">L’atrium · un puits de lumière traversant les trois niveaux</p>
         </div>
       </div>
 
       <div class="pillars reveal">
         <div class="pillar">
           <span class="n">01</span>
-          <h3>Lire &amp; emprunter</h3>
-          <p>Livres, bandes dessinées, revues, CD et DVD pour tous les âges, en accès libre et empruntables.</p>
+          <h3 data-i18n="pillar1.t">Lire &amp; emprunter</h3>
+          <p data-i18n="pillar1.d">Livres, bandes dessinées, revues, CD et DVD pour tous les âges, en accès libre et empruntables.</p>
         </div>
         <div class="pillar">
           <span class="n">02</span>
-          <h3>Faire &amp; apprendre</h3>
-          <p>Autoformation, ateliers numériques, jeux vidéo, jeux de société, projections et conférences.</p>
+          <h3 data-i18n="pillar2.t">Faire &amp; apprendre</h3>
+          <p data-i18n="pillar2.d">Autoformation, ateliers numériques, jeux vidéo, jeux de société, projections et conférences.</p>
         </div>
         <div class="pillar">
           <span class="n">03</span>
-          <h3>Se retrouver</h3>
-          <p>Un café culturel ouvert sur le jardin, une bulle du conte, un auditorium, une chapelle d’exposition.</p>
+          <h3 data-i18n="pillar3.t">Se retrouver</h3>
+          <p data-i18n="pillar3.d">Un café culturel ouvert sur le jardin, une bulle du conte, un auditorium, une chapelle d’exposition.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- STATS -->
-  <section class="stats" aria-label="La médiathèque en chiffres">
+  <section class="stats" aria-label="La médiathèque en chiffres" data-i18n-aria="stats.aria">
     <div class="row">
       <div class="stat reveal">
-        <div class="num"><span class="count" data-to="4800" data-sep=" ">0</span><small>m²</small></div>
-        <div class="lbl">De surface sur trois niveaux</div>
+        <div class="num"><span class="count" data-to="4800" data-sep=" ">4 800</span><small>m²</small></div>
+        <div class="lbl" data-i18n="s1.l">De surface sur trois niveaux</div>
       </div>
       <div class="stat reveal d1">
-        <div class="num"><span class="count" data-to="3">0</span></div>
-        <div class="lbl">Niveaux + un auditorium</div>
+        <div class="num"><span class="count" data-to="3">3</span></div>
+        <div class="lbl" data-i18n="s2.l">Niveaux + un auditorium</div>
       </div>
       <div class="stat reveal d2">
-        <div class="num"><span class="count" data-to="20000" data-sep=" ">0</span><small>m²</small></div>
-        <div class="lbl">De jardin Alexandre 1<sup>er</sup></div>
+        <div class="num"><span class="count" data-to="20000" data-sep=" ">20 000</span><small>m²</small></div>
+        <div class="lbl" data-i18n="s3.l">De jardin Alexandre 1<sup>er</sup></div>
       </div>
       <div class="stat reveal d3">
-        <div class="num"><span class="count" data-to="2020">0</span></div>
-        <div class="lbl">Année d’ouverture au public</div>
+        <div class="num"><span class="count" data-to="2020">2020</span></div>
+        <div class="lbl" data-i18n="s4.l">Année d’ouverture au public</div>
       </div>
     </div>
   </section>
@@ -489,24 +524,24 @@
       <div class="arch-grid">
         <div class="arch-media reveal">
           <div class="frame">
-            <img src="img/chapelle.jpg" alt="Façade néoclassique reconstituée de la médiathèque, en béton blanc, en symétrie avec l’aile historique">
+            <img src="img/chapelle.jpg" data-i18n-aria="arch.alt" alt="Façade néoclassique reconstituée de la médiathèque, en béton blanc, en symétrie avec l’aile historique">
           </div>
-          <div class="stamp"><b>Corinne Vezzoni</b> &amp; associés<br>Architecte · 2020</div>
+          <div class="stamp" data-i18n="arch.stamp"><b>Corinne Vezzoni</b> &amp; associés<br>Architecte · 2020</div>
         </div>
         <div class="reveal d2">
-          <p class="label">Architecture</p>
-          <h2>Le neuf épouse<br><em>l’ancien</em></h2>
+          <p class="label" data-i18n="arch.label">Architecture</p>
+          <h2 data-i18n="arch.title">Le neuf épouse<br><em>l’ancien</em></h2>
           <div class="body">
-            <p>Trois bâtiments sont inscrits à l’inventaire des monuments historiques : la <strong>chapelle</strong> et le pavillon d’entrée du XIX<sup>e</sup> siècle, ainsi que l’<strong>aile Est</strong> de l’ancien hospice, élevée au XVII<sup>e</sup>.</p>
-            <p>Plutôt que de les isoler, le projet les remet au centre. Une aile neuve en <strong>béton blanc</strong> vient reconstituer la symétrie perdue — l’aile ouest ayant été détruite pendant la Seconde Guerre mondiale — et prolonge l’ordonnancement néoclassique dans une écriture résolument contemporaine.</p>
-            <p>D’un côté, la mémoire : pierre, chapelle, jardin historique. De l’autre, le mouvement : grandes baies, transparence, lumière méditerranéenne.</p>
+            <p data-i18n="arch.p1">Trois bâtiments sont inscrits à l’inventaire des monuments historiques : la <strong>chapelle</strong> et le pavillon d’entrée du XIX<sup>e</sup> siècle, ainsi que l’<strong>aile Est</strong> de l’ancien hospice, élevée au XVII<sup>e</sup>.</p>
+            <p data-i18n="arch.p2">Plutôt que de les isoler, le projet les remet au centre. Une aile neuve en <strong>béton blanc</strong> vient reconstituer la symétrie perdue — l’aile ouest ayant été détruite pendant la Seconde Guerre mondiale — et prolonge l’ordonnancement néoclassique dans une écriture résolument contemporaine.</p>
+            <p data-i18n="arch.p3">D’un côté, la mémoire : pierre, chapelle, jardin historique. De l’autre, le mouvement : grandes baies, transparence, lumière méditerranéenne.</p>
           </div>
           <ul class="timeline">
-            <li><span class="yr">XVII<sup>e</sup></span><span>Hôpital de la Charité, puis hospice Chalucet</span></li>
-            <li><span class="yr">1854</span><span>Agrandissement et transformation en hôpital Chalucet</span></li>
-            <li><span class="yr">1944</span><span>Destruction de l’aile ouest lors des bombardements</span></li>
-            <li><span class="yr">2015</span><span>Concours d’urbanisme sur la friche de 3,5 ha</span></li>
-            <li><span class="yr">2020</span><span>Ouverture de la médiathèque au public</span></li>
+            <li><span class="yr" data-i18n="arch.y1">XVII<sup>e</sup></span><span data-i18n="arch.t1">Hôpital de la Charité, puis hospice Chalucet</span></li>
+            <li><span class="yr" data-i18n="arch.y2">1854</span><span data-i18n="arch.t2">Agrandissement et transformation en hôpital Chalucet</span></li>
+            <li><span class="yr" data-i18n="arch.y3">1944</span><span data-i18n="arch.t3">Destruction de l’aile ouest lors des bombardements</span></li>
+            <li><span class="yr" data-i18n="arch.y4">2015</span><span data-i18n="arch.t4">Concours d’urbanisme sur la friche de 3,5 ha</span></li>
+            <li><span class="yr" data-i18n="arch.y5">2020</span><span data-i18n="arch.t5">Ouverture de la médiathèque au public</span></li>
           </ul>
         </div>
       </div>
@@ -518,54 +553,54 @@
     <div class="wrap">
       <div class="spaces-head">
         <div class="reveal">
-          <p class="label">Les espaces</p>
-          <h2>Quatre niveaux,<br>mille façons <em>d’y être</em></h2>
+          <p class="label" data-i18n="sp.label">Les espaces</p>
+          <h2 data-i18n="sp.title">Quatre niveaux,<br>mille façons <em>d’y être</em></h2>
         </div>
-        <div class="tabs reveal d2" role="tablist" aria-label="Niveaux de la médiathèque">
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p0" id="t0">Sous-sol</button>
-          <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Rez-de-chaussée</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">1<sup>er</sup> étage</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">2<sup>e</sup> étage</button>
+        <div class="tabs reveal d2" role="tablist" aria-label="Niveaux de la médiathèque" data-i18n-aria="sp.tabsAria">
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p0" id="t0" data-i18n="tab0">Sous-sol</button>
+          <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1" data-i18n="tab1">Rez-de-chaussée</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" data-i18n="tab2">1<sup>er</sup> étage</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" data-i18n="tab3">2<sup>e</sup> étage</button>
         </div>
       </div>
 
       <div class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
         <div>
-          <h3>Le sous-sol</h3>
-          <p>L’étage de la parole et du spectacle. Un auditorium accueille conférences, rencontres et projections, complété par un espace événementiel modulable.</p>
-          <ul class="chips"><li>Auditorium</li><li>Espace événementiel</li><li>Conférences</li><li>Rencontres</li></ul>
+          <h3 data-i18n="p0.t">Le sous-sol</h3>
+          <p data-i18n="p0.d">L’étage de la parole et du spectacle. Un auditorium accueille conférences, rencontres et projections, complété par un espace événementiel modulable.</p>
+          <ul class="chips"><li data-i18n="p0.c1">Auditorium</li><li data-i18n="p0.c2">Espace événementiel</li><li data-i18n="p0.c3">Conférences</li><li data-i18n="p0.c4">Rencontres</li></ul>
         </div>
-        <div class="pic"><img src="img/int-1.jpg" alt="La bulle de lecture, cocon en bois garni de coussins, dans l’espace jeunesse"></div>
+        <div class="pic"><img src="img/int-1.jpg" data-i18n-aria="p0.alt" alt="La bulle de lecture, cocon en bois garni de coussins, dans l’espace jeunesse"></div>
       </div>
 
       <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
         <div>
-          <h3>Le rez-de-chaussée</h3>
-          <p>Le seuil, la lumière, la vie du quartier. On y trouve l’accueil et les actualités, un café culturel ouvert sur le jardin, l’espace petite enfance et les pratiques culturelles amateurs.</p>
-          <p>La chapelle restaurée devient l’espace d’exposition : un écrin de pierre pour les regards et les images.</p>
-          <ul class="chips"><li>Accueil &amp; actualités</li><li>Café culturel</li><li>Petite enfance</li><li>Pratiques amateurs</li><li>Chapelle · expositions</li></ul>
-          <p class="note">Le café culturel propose boissons et petite restauration, à consommer sur place ou en terrasse face au jardin.</p>
+          <h3 data-i18n="p1.t">Le rez-de-chaussée</h3>
+          <p data-i18n="p1.d1">Le seuil, la lumière, la vie du quartier. On y trouve l’accueil et les actualités, un café culturel ouvert sur le jardin, l’espace petite enfance et les pratiques culturelles amateurs.</p>
+          <p data-i18n="p1.d2">La chapelle restaurée devient l’espace d’exposition : un écrin de pierre pour les regards et les images.</p>
+          <ul class="chips"><li data-i18n="p1.c1">Accueil &amp; actualités</li><li data-i18n="p1.c2">Café culturel</li><li data-i18n="p1.c3">Petite enfance</li><li data-i18n="p1.c4">Pratiques amateurs</li><li data-i18n="p1.c5">Chapelle · expositions</li></ul>
+          <p class="note" data-i18n="p1.note">Le café culturel propose boissons et petite restauration, à consommer sur place ou en terrasse face au jardin.</p>
         </div>
-        <div class="pic"><img src="img/int-2.jpg" alt="Espace de lecture confortable : fauteuils enveloppants, long comptoir en bois le long des fenêtres et suspensions blanches"></div>
+        <div class="pic"><img src="img/int-2.jpg" data-i18n-aria="p1.alt" alt="Espace de lecture confortable : fauteuils enveloppants, long comptoir en bois le long des fenêtres et suspensions blanches"></div>
       </div>
 
       <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2">
         <div>
-          <h3>Le premier étage</h3>
-          <p>Le royaume des histoires. Bandes dessinées, DVD, romans et fiction, arts : les collections se déploient en libre accès, entre rayonnages et assises improvisées.</p>
-          <ul class="chips"><li>Bande dessinée</li><li>Cinéma · DVD</li><li>Romans &amp; fiction</li><li>Arts</li><li>Revues</li></ul>
+          <h3 data-i18n="p2.t">Le premier étage</h3>
+          <p data-i18n="p2.d">Le royaume des histoires. Bandes dessinées, DVD, romans et fiction, arts : les collections se déploient en libre accès, entre rayonnages et assises improvisées.</p>
+          <ul class="chips"><li data-i18n="p2.c1">Bande dessinée</li><li data-i18n="p2.c2">Cinéma · DVD</li><li data-i18n="p2.c3">Romans &amp; fiction</li><li data-i18n="p2.c4">Arts</li><li data-i18n="p2.c5">Revues</li></ul>
         </div>
-        <div class="pic"><img src="img/ext-3.jpg" alt="Vue de l’atrium et des passerelles desservant les espaces de collections"></div>
+        <div class="pic"><img src="img/ext-3.jpg" data-i18n-aria="p2.alt" alt="Vue de l’atrium et des passerelles desservant les espaces de collections"></div>
       </div>
 
       <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3">
         <div>
-          <h3>Le deuxième étage</h3>
-          <p>L’étage des écrans et des apprentissages : salle d’autoformation équipée de douze postes, espace jeux vidéo, Cinérama pour visionner des films, et les espaces de la médiathèque départementale du Var.</p>
-          <ul class="chips"><li>Autoformation · 12 postes</li><li>Jeux vidéo</li><li>Cinérama</li><li>Jeux de société</li><li>Formation professionnelle</li></ul>
-          <p class="note">Ordinateurs en libre accès répartis sur tous les niveaux pour consulter le catalogue, le site des médiathèques ou naviguer sur Internet.</p>
+          <h3 data-i18n="p3.t">Le deuxième étage</h3>
+          <p data-i18n="p3.d">L’étage des écrans et des apprentissages : salle d’autoformation équipée de douze postes, espace jeux vidéo, Cinérama pour visionner des films, et les espaces de la médiathèque départementale du Var.</p>
+          <ul class="chips"><li data-i18n="p3.c1">Autoformation · 12 postes</li><li data-i18n="p3.c2">Jeux vidéo</li><li data-i18n="p3.c3">Cinérama</li><li data-i18n="p3.c4">Jeux de société</li><li data-i18n="p3.c5">Formation professionnelle</li></ul>
+          <p class="note" data-i18n="p3.note">Ordinateurs en libre accès répartis sur tous les niveaux pour consulter le catalogue, le site des médiathèques ou naviguer sur Internet.</p>
         </div>
-        <div class="pic"><img src="img/ext-1.jpg" alt="Espace intérieur de la médiathèque, jeux de lumière et mobilier de lecture"></div>
+        <div class="pic"><img src="img/ext-1.jpg" data-i18n-aria="p3.alt" alt="Espace intérieur de la médiathèque, jeux de lumière et mobilier de lecture"></div>
       </div>
     </div>
   </section>
@@ -574,12 +609,12 @@
   <div class="gallery reveal">
     <div class="gal-grid">
       <figure class="a">
-        <img src="img/ext-2.jpg" alt="Parvis de la médiathèque au crépuscule, la façade contemporaine face à la chapelle éclairée">
-        <figcaption>Le parvis, à l’heure bleue · © Lisa Ricciotti</figcaption>
+        <img src="img/ext-2.jpg" data-i18n-aria="gal1.alt" alt="Parvis de la médiathèque au crépuscule, la façade contemporaine face à la chapelle éclairée">
+        <figcaption data-i18n="gal1.cap">Le parvis, à l’heure bleue · © Lisa Ricciotti</figcaption>
       </figure>
       <figure class="b">
-        <img src="img/int-2.jpg" alt="Salle de lecture et ses fauteuils enveloppants le long des baies vitrées">
-        <figcaption>Lire, travailler, ne rien faire · © D. Huguenin</figcaption>
+        <img src="img/int-2.jpg" data-i18n-aria="gal2.alt" alt="Salle de lecture et ses fauteuils enveloppants le long des baies vitrées">
+        <figcaption data-i18n="gal2.cap">Lire, travailler, ne rien faire · © D. Huguenin</figcaption>
       </figure>
     </div>
   </div>
@@ -589,44 +624,44 @@
     <div class="wrap">
       <div class="prac-grid">
         <div class="reveal">
-          <p class="label">Informations pratiques</p>
-          <h2>Venir,<br>revenir, <em>rester</em></h2>
+          <p class="label" data-i18n="pr.label">Informations pratiques</p>
+          <h2 data-i18n="pr.title">Venir,<br>revenir, <em>rester</em></h2>
           <div class="body">
-            <p>L’entrée est libre et gratuite. L’emprunt de documents est ouvert à tous les inscrits du réseau des médiathèques de Toulon.</p>
+            <p data-i18n="pr.body">L’entrée est libre et gratuite. L’emprunt de documents est ouvert à tous les inscrits du réseau des médiathèques de Toulon.</p>
           </div>
           <ul class="hours" id="hours">
-            <li data-day="1"><span class="d">Lundi</span><span class="h">Fermé</span></li>
-            <li data-day="2"><span class="d">Mardi</span><span class="h">10h00 – 18h30</span></li>
-            <li data-day="3"><span class="d">Mercredi</span><span class="h">10h00 – 18h30</span></li>
-            <li data-day="4"><span class="d">Jeudi</span><span class="h">10h00 – 18h30</span></li>
-            <li data-day="5"><span class="d">Vendredi</span><span class="h">10h00 – 18h30</span></li>
-            <li data-day="6"><span class="d">Samedi</span><span class="h">10h00 – 18h30</span></li>
-            <li data-day="0"><span class="d">Dimanche</span><span class="h">14h00 – 18h00</span></li>
+            <li data-day="1"><span class="d" data-i18n="day1">Lundi</span><span class="h" data-i18n="closed">Fermé</span></li>
+            <li data-day="2"><span class="d" data-i18n="day2">Mardi</span><span class="h">10h00 – 18h30</span></li>
+            <li data-day="3"><span class="d" data-i18n="day3">Mercredi</span><span class="h">10h00 – 18h30</span></li>
+            <li data-day="4"><span class="d" data-i18n="day4">Jeudi</span><span class="h">10h00 – 18h30</span></li>
+            <li data-day="5"><span class="d" data-i18n="day5">Vendredi</span><span class="h">10h00 – 18h30</span></li>
+            <li data-day="6"><span class="d" data-i18n="day6">Samedi</span><span class="h">10h00 – 18h30</span></li>
+            <li data-day="0"><span class="d" data-i18n="day0">Dimanche</span><span class="h">14h00 – 18h00</span></li>
           </ul>
-          <p class="note" style="font-size:.8rem;color:var(--ink-soft);margin-top:1rem">Horaires indicatifs, susceptibles d’évoluer selon la saison. Vérifiez sur le site du réseau avant votre visite.</p>
+          <p class="note" style="font-size:.8rem;color:var(--ink-soft);margin-top:1rem" data-i18n="pr.note">Horaires indicatifs, susceptibles d’évoluer selon la saison. Vérifiez sur le site du réseau avant votre visite.</p>
         </div>
 
         <div class="card reveal d2">
           <div class="info-block">
-            <div class="k">Adresse</div>
-            <div class="v">5 rue Chalucet<br>83000 Toulon</div>
-            <div class="s">Quartier de la Créativité et de la Connaissance, face au jardin Alexandre&nbsp;1<sup>er</sup>.</div>
+            <div class="k" data-i18n="ad.k">Adresse</div>
+            <div class="v" data-i18n="ad.v">5 rue Chalucet<br>83000 Toulon</div>
+            <div class="s" data-i18n="ad.s">Quartier de la Créativité et de la Connaissance, face au jardin Alexandre&nbsp;1<sup>er</sup>.</div>
           </div>
           <div class="info-block">
-            <div class="k">Téléphone</div>
-            <div class="v"><a href="tel:+33494368178">04 94 36 81 78</a><br><a href="tel:+33494368200">04 94 36 82 00</a></div>
+            <div class="k" data-i18n="tel.k">Téléphone</div>
+            <div class="v"><a href="tel:+334****8178">04 94 36 81 78</a><br><a href="tel:+334****8200">04 94 36 82 00</a></div>
           </div>
           <div class="info-block">
-            <div class="k">Courriel</div>
+            <div class="k" data-i18n="mail.k">Courriel</div>
             <div class="v" style="font-size:1rem;word-break:break-word"><a href="mailto:bibliothequesetmediatheques@mairie-toulon.fr">bibliothequesetmediatheques@mairie-toulon.fr</a></div>
           </div>
           <div class="info-block">
-            <div class="k">En bus</div>
-            <div class="s" style="margin-top:0">Lignes 1, 2, 6, 10, 11, 18, 20, 36A, 36B, 40 et 191 — arrêt <strong>Peri / Obs</strong>.</div>
+            <div class="k" data-i18n="bus.k">En bus</div>
+            <div class="s" style="margin-top:0" data-i18n="bus.s">Lignes 1, 2, 6, 10, 11, 18, 20, 36A, 36B, 40 et 191 — arrêt <strong>Peri / Obs</strong>.</div>
           </div>
           <div class="actions">
-            <a class="btn" href="https://www.openstreetmap.org/?mlat=43.127052&mlon=5.927204#map=18/43.127052/5.927204" target="_blank" rel="noopener">Voir sur la carte <span class="arrow">→</span></a>
-            <a class="btn" href="https://mediatheques.toulon.fr/" target="_blank" rel="noopener">Le réseau <span class="arrow">↗</span></a>
+            <a class="btn" href="https://www.openstreetmap.org/?mlat=43.127052&mlon=5.927204#map=18/43.127052/5.927204" target="_blank" rel="noopener"><span data-i18n="btn.map">Voir sur la carte</span> <span class="arrow">→</span></a>
+            <a class="btn" href="https://mediatheques.toulon.fr/" target="_blank" rel="noopener"><span data-i18n="btn.net">Le réseau</span> <span class="arrow">↗</span></a>
           </div>
         </div>
       </div>
@@ -637,39 +672,460 @@
 <footer class="site">
   <div class="foot-top">
     <div>
-      <div class="foot-brand">Médiathèque Chalucet<span>Toulon · Réseau des médiathèques</span></div>
+      <div class="foot-brand">Médiathèque Chalucet<span data-i18n="foot.sub">Toulon · Réseau des médiathèques</span></div>
     </div>
     <div class="foot-links">
       <div>
-        <span class="t">Explorer</span>
-        <a href="#lieu">Le lieu</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#espaces">Les espaces</a>
-        <a href="#pratique">Informations pratiques</a>
+        <span class="t" data-i18n="foot.explore">Explorer</span>
+        <a href="#lieu" data-i18n="nav.lieu">Le lieu</a>
+        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#espaces" data-i18n="nav.espaces">Les espaces</a>
+        <a href="#pratique" data-i18n="nav.pratique">Informations pratiques</a>
       </div>
       <div>
-        <span class="t">Ailleurs</span>
-        <a href="https://mediatheques.toulon.fr/" target="_blank" rel="noopener">Site des médiathèques</a>
-        <a href="https://www.toulon.fr/" target="_blank" rel="noopener">Ville de Toulon</a>
-        <a href="https://quartier-chalucet.fr/" target="_blank" rel="noopener">Quartier Chalucet</a>
+        <span class="t" data-i18n="foot.elsewhere">Ailleurs</span>
+        <a href="https://mediatheques.toulon.fr/" target="_blank" rel="noopener" data-i18n="foot.a1">Site des médiathèques</a>
+        <a href="https://www.toulon.fr/" target="_blank" rel="noopener" data-i18n="foot.a2">Ville de Toulon</a>
+        <a href="https://quartier-chalucet.fr/" target="_blank" rel="noopener" data-i18n="foot.a3">Quartier Chalucet</a>
       </div>
     </div>
   </div>
   <div class="foot-bottom">
-    <p class="credits">Page de présentation non officielle, réalisée à partir d’informations publiques. Photographies : © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.</p>
-    <p class="design">Design &amp; direction artistique · <strong>Laurent Pinson</strong></p>
-    <p>© <span id="year">2026</span> · Fait avec soin à Toulon</p>
+    <p class="credits" data-i18n="foot.credits">Page de présentation non officielle, réalisée à partir d’informations publiques. Photographies : © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.</p>
+    <p class="design" data-i18n="foot.design">Design &amp; direction artistique · <strong>Laurent Pinson</strong></p>
+    <p data-i18n="foot.copy">© <span id="year">2026</span> · Fait avec soin à Toulon</p>
   </div>
 </footer>
 
-<button class="top" id="toTop" aria-label="Revenir en haut">↑</button>
+<button class="top" id="toTop" aria-label="Revenir en haut" data-i18n-aria="top">↑</button>
 
 <script>
 (function(){
   "use strict";
+
+  /* ===== i18n ===== */
+  var I18N = {
+    fr: {
+      "skip":"Aller au contenu",
+      "nav.home":"Médiathèque Chalucet, accueil",
+      "nav.primary":"Navigation principale",
+      "nav.lieu":"Le lieu","nav.architecture":"Architecture","nav.espaces":"Espaces","nav.pratique":"Pratique",
+      "nav.menu":"Menu","lang.aria":"Langue",
+      "hero.alt":"La médiathèque Chalucet au crépuscule, entre la façade contemporaine en béton blanc et la chapelle néoclassique",
+      "hero.eyebrow":"Toulon · Quartier de la Créativité et de la Connaissance",
+      "hero.title":"Médiathèque<br><em>Chalucet</em>",
+      "hero.lede":"Un troisième lieu au cœur de la ville, où le patrimoine hospitalier rencontre l’architecture contemporaine — et où l’on vient autant pour lire que pour rester.",
+      "hero.tag":"Ouverte depuis janvier 2020 · 5 rue Chalucet",
+      "hero.cta":"Découvrir",
+      "intro.label":"Le lieu",
+      "intro.title":"Une bibliothèque<br>qui se traverse<br><em>comme une ville</em>",
+      "intro.p1":"Sur les hauteurs du centre-ville, là où se dressait autrefois l’hôpital de la Charité, la médiathèque Chalucet occupe une ancienne friche hospitalière de 3,5 hectares devenue l’un des quartiers les plus vivants de Toulon.",
+      "intro.p2":"Autour d’elle : l’École supérieure d’art et de design, Kedge Business School, l’école Camondo, un incubateur numérique, des logements, des bureaux — et le jardin Alexandre&nbsp;1<sup>er</sup>, poumon vert de 20&nbsp;000&nbsp;m². La médiathèque est le point de rencontre de tout cela.",
+      "intro.p3":"Conçue comme un <strong>third place</strong> à la française, elle ne se limite pas au prêt de documents : on y travaille, on y joue, on y regarde des films, on y écoute des conférences, on y boit un café face aux arbres.",
+      "intro.quote":"« Un lieu où l’on entre pour un livre et où l’on reste pour l’atmosphère. »",
+      "intro.quoteBy":"— L’esprit du troisième lieu",
+      "intro.alt":"Atrium intérieur de la médiathèque : verrières, passerelles, bois clair et suspensions blanches",
+      "intro.cap":"L’atrium · un puits de lumière traversant les trois niveaux",
+      "pillar1.t":"Lire &amp; emprunter","pillar1.d":"Livres, bandes dessinées, revues, CD et DVD pour tous les âges, en accès libre et empruntables.",
+      "pillar2.t":"Faire &amp; apprendre","pillar2.d":"Autoformation, ateliers numériques, jeux vidéo, jeux de société, projections et conférences.",
+      "pillar3.t":"Se retrouver","pillar3.d":"Un café culturel ouvert sur le jardin, une bulle du conte, un auditorium, une chapelle d’exposition.",
+      "stats.aria":"La médiathèque en chiffres",
+      "s1.l":"De surface sur trois niveaux","s2.l":"Niveaux + un auditorium",
+      "s3.l":"De jardin Alexandre 1<sup>er</sup>","s4.l":"Année d’ouverture au public",
+      "arch.label":"Architecture","arch.alt":"Façade néoclassique reconstituée de la médiathèque, en béton blanc, en symétrie avec l’aile historique",
+      "arch.stamp":"<b>Corinne Vezzoni</b> &amp; associés<br>Architecte · 2020",
+      "arch.title":"Le neuf épouse<br><em>l’ancien</em>",
+      "arch.p1":"Trois bâtiments sont inscrits à l’inventaire des monuments historiques : la <strong>chapelle</strong> et le pavillon d’entrée du XIX<sup>e</sup> siècle, ainsi que l’<strong>aile Est</strong> de l’ancien hospice, élevée au XVII<sup>e</sup>.",
+      "arch.p2":"Plutôt que de les isoler, le projet les remet au centre. Une aile neuve en <strong>béton blanc</strong> vient reconstituer la symétrie perdue — l’aile ouest ayant été détruite pendant la Seconde Guerre mondiale — et prolonge l’ordonnancement néoclassique dans une écriture résolument contemporaine.",
+      "arch.p3":"D’un côté, la mémoire : pierre, chapelle, jardin historique. De l’autre, le mouvement : grandes baies, transparence, lumière méditerranéenne.",
+      "arch.y1":"XVII<sup>e</sup>","arch.t1":"Hôpital de la Charité, puis hospice Chalucet",
+      "arch.y2":"1854","arch.t2":"Agrandissement et transformation en hôpital Chalucet",
+      "arch.y3":"1944","arch.t3":"Destruction de l’aile ouest lors des bombardements",
+      "arch.y4":"2015","arch.t4":"Concours d’urbanisme sur la friche de 3,5 ha",
+      "arch.y5":"2020","arch.t5":"Ouverture de la médiathèque au public",
+      "sp.label":"Les espaces","sp.title":"Quatre niveaux,<br>mille façons <em>d’y être</em>",
+      "sp.tabsAria":"Niveaux de la médiathèque",
+      "tab0":"Sous-sol","tab1":"Rez-de-chaussée","tab2":"1<sup>er</sup> étage","tab3":"2<sup>e</sup> étage",
+      "p0.t":"Le sous-sol",
+      "p0.d":"L’étage de la parole et du spectacle. Un auditorium accueille conférences, rencontres et projections, complété par un espace événementiel modulable.",
+      "p0.c1":"Auditorium","p0.c2":"Espace événementiel","p0.c3":"Conférences","p0.c4":"Rencontres",
+      "p0.alt":"La bulle de lecture, cocon en bois garni de coussins, dans l’espace jeunesse",
+      "p1.t":"Le rez-de-chaussée",
+      "p1.d1":"Le seuil, la lumière, la vie du quartier. On y trouve l’accueil et les actualités, un café culturel ouvert sur le jardin, l’espace petite enfance et les pratiques culturelles amateurs.",
+      "p1.d2":"La chapelle restaurée devient l’espace d’exposition : un écrin de pierre pour les regards et les images.",
+      "p1.c1":"Accueil &amp; actualités","p1.c2":"Café culturel","p1.c3":"Petite enfance","p1.c4":"Pratiques amateurs","p1.c5":"Chapelle · expositions",
+      "p1.note":"Le café culturel propose boissons et petite restauration, à consommer sur place ou en terrasse face au jardin.",
+      "p1.alt":"Espace de lecture confortable : fauteuils enveloppants, long comptoir en bois le long des fenêtres et suspensions blanches",
+      "p2.t":"Le premier étage",
+      "p2.d":"Le royaume des histoires. Bandes dessinées, DVD, romans et fiction, arts : les collections se déploient en libre accès, entre rayonnages et assises improvisées.",
+      "p2.c1":"Bande dessinée","p2.c2":"Cinéma · DVD","p2.c3":"Romans &amp; fiction","p2.c4":"Arts","p2.c5":"Revues",
+      "p2.alt":"Vue de l’atrium et des passerelles desservant les espaces de collections",
+      "p3.t":"Le deuxième étage",
+      "p3.d":"L’étage des écrans et des apprentissages : salle d’autoformation équipée de douze postes, espace jeux vidéo, Cinérama pour visionner des films, et les espaces de la médiathèque départementale du Var.",
+      "p3.c1":"Autoformation · 12 postes","p3.c2":"Jeux vidéo","p3.c3":"Cinérama","p3.c4":"Jeux de société","p3.c5":"Formation professionnelle",
+      "p3.note":"Ordinateurs en libre accès répartis sur tous les niveaux pour consulter le catalogue, le site des médiathèques ou naviguer sur Internet.",
+      "p3.alt":"Espace intérieur de la médiathèque, jeux de lumière et mobilier de lecture",
+      "gal1.cap":"Le parvis, à l’heure bleue · © Lisa Ricciotti",
+      "gal1.alt":"Parvis de la médiathèque au crépuscule, la façade contemporaine face à la chapelle éclairée",
+      "gal2.cap":"Lire, travailler, ne rien faire · © D. Huguenin",
+      "gal2.alt":"Salle de lecture et ses fauteuils enveloppants le long des baies vitrées",
+      "pr.label":"Informations pratiques","pr.title":"Venir,<br>revenir, <em>rester</em>",
+      "pr.body":"L’entrée est libre et gratuite. L’emprunt de documents est ouvert à tous les inscrits du réseau des médiathèques de Toulon.",
+      "day0":"Dimanche","day1":"Lundi","day2":"Mardi","day3":"Mercredi","day4":"Jeudi","day5":"Vendredi","day6":"Samedi",
+      "closed":"Fermé","today":"aujourd’hui",
+      "pr.note":"Horaires indicatifs, susceptibles d’évoluer selon la saison. Vérifiez sur le site du réseau avant votre visite.",
+      "ad.k":"Adresse","ad.v":"5 rue Chalucet<br>83000 Toulon",
+      "ad.s":"Quartier de la Créativité et de la Connaissance, face au jardin Alexandre&nbsp;1<sup>er</sup>.",
+      "tel.k":"Téléphone","mail.k":"Courriel","bus.k":"En bus",
+      "bus.s":"Lignes 1, 2, 6, 10, 11, 18, 20, 36A, 36B, 40 et 191 — arrêt <strong>Peri / Obs</strong>.",
+      "btn.map":"Voir sur la carte","btn.net":"Le réseau",
+      "foot.sub":"Toulon · Réseau des médiathèques","foot.explore":"Explorer","foot.elsewhere":"Ailleurs",
+      "foot.a1":"Site des médiathèques","foot.a2":"Ville de Toulon","foot.a3":"Quartier Chalucet",
+      "foot.credits":"Page de présentation non officielle, réalisée à partir d’informations publiques. Photographies : © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.",
+      "foot.design":"Design &amp; direction artistique · <strong>Laurent Pinson</strong>",
+      "foot.copy":"© <span id=\"year\">2026</span> · Fait avec soin à Toulon",
+      "top":"Revenir en haut"
+    },
+    en: {
+      "skip":"Skip to content",
+      "nav.home":"Chalucet Media Library, home",
+      "nav.primary":"Main navigation",
+      "nav.lieu":"The place","nav.architecture":"Architecture","nav.espaces":"Spaces","nav.pratique":"Practical",
+      "nav.menu":"Menu","lang.aria":"Language",
+      "hero.alt":"The Chalucet media library at dusk, between the contemporary white concrete facade and the neoclassical chapel",
+      "hero.eyebrow":"Toulon · Creativity and Knowledge District",
+      "hero.title":"Chalucet<br><em>Media Library</em>",
+      "hero.lede":"A third place at the heart of the city, where hospital heritage meets contemporary architecture — and where people come as much to read as to stay.",
+      "hero.tag":"Open since January 2020 · 5 rue Chalucet",
+      "hero.cta":"Discover",
+      "intro.label":"The place",
+      "intro.title":"A library you walk<br>through<br><em>like a city</em>",
+      "intro.p1":"On the heights of the city centre, where the Charité hospital once stood, the Chalucet media library occupies a former 3.5-hectare hospital wasteland that has become one of Toulon’s liveliest districts.",
+      "intro.p2":"Around it: the Higher School of Art and Design, Kedge Business School, the Camondo school, a digital incubator, housing, offices — and the 20,000 m² Alexandre I garden, the green lung of the area. The media library is where all of this meets.",
+      "intro.p3":"Designed as a French-style <strong>third place</strong>, it is far more than a lending service: people work here, play here, watch films, attend talks, and drink coffee facing the trees.",
+      "intro.quote":"“A place you enter for a book and stay for the atmosphere.”",
+      "intro.quoteBy":"— The spirit of the third place",
+      "intro.alt":"Interior atrium of the media library: glass roofs, walkways, pale wood and white pendant lights",
+      "intro.cap":"The atrium · a shaft of light through all three levels",
+      "pillar1.t":"Read &amp; borrow","pillar1.d":"Books, comics, magazines, CDs and DVDs for all ages, freely accessible and available to borrow.",
+      "pillar2.t":"Make &amp; learn","pillar2.d":"Self-study, digital workshops, video games, board games, screenings and talks.",
+      "pillar3.t":"Meet","pillar3.d":"A cultural café opening onto the garden, a story bubble, an auditorium, an exhibition chapel.",
+      "stats.aria":"The media library in figures",
+      "s1.l":"Square metres over three levels","s2.l":"Levels + an auditorium",
+      "s3.l":"Alexandre I garden","s4.l":"Year opened to the public",
+      "arch.label":"Architecture","arch.alt":"Reconstructed neoclassical facade of the media library in white concrete, mirroring the historic wing",
+      "arch.stamp":"<b>Corinne Vezzoni</b> &amp; partners<br>Architect · 2020",
+      "arch.title":"The new embraces<br><em>the old</em>",
+      "arch.p1":"Three buildings are listed as historic monuments: the 19th-century <strong>chapel</strong> and entrance pavilion, and the <strong>east wing</strong> of the former hospice, built in the 17th century.",
+      "arch.p2":"Rather than isolating them, the project puts them back at the centre. A new wing in <strong>white concrete</strong> restores the lost symmetry — the west wing was destroyed during the Second World War — and extends the neoclassical order in a resolutely contemporary idiom.",
+      "arch.p3":"On one side, memory: stone, chapel, historic garden. On the other, movement: vast windows, transparency, Mediterranean light.",
+      "arch.y1":"17th c.","arch.t1":"Charité hospital, then Chalucet hospice",
+      "arch.y2":"1854","arch.t2":"Enlargement and conversion into the Chalucet hospital",
+      "arch.y3":"1944","arch.t3":"Destruction of the west wing in the bombardments",
+      "arch.y4":"2015","arch.t4":"Urban design competition on the 3.5 ha wasteland",
+      "arch.y5":"2020","arch.t5":"Opening of the media library to the public",
+      "sp.label":"The spaces","sp.title":"Four levels,<br>a thousand ways <em>to be here</em>",
+      "sp.tabsAria":"Media library levels",
+      "tab0":"Lower ground","tab1":"Ground floor","tab2":"1st floor","tab3":"2nd floor",
+      "p0.t":"The lower ground floor",
+      "p0.d":"The floor of speech and performance. An auditorium hosts talks, encounters and screenings, alongside a modular events space.",
+      "p0.c1":"Auditorium","p0.c2":"Events space","p0.c3":"Talks","p0.c4":"Encounters",
+      "p0.alt":"The reading bubble, a wooden cocoon lined with cushions, in the children’s area",
+      "p1.t":"The ground floor",
+      "p1.d1":"The threshold, the light, the life of the district. Here you’ll find the welcome desk and news, a cultural café opening onto the garden, the early-childhood area and amateur cultural practice.",
+      "p1.d2":"The restored chapel becomes the exhibition space: a stone setting for gazes and images.",
+      "p1.c1":"Welcome &amp; news","p1.c2":"Cultural café","p1.c3":"Early childhood","p1.c4":"Amateur practice","p1.c5":"Chapel · exhibitions",
+      "p1.note":"The cultural café serves drinks and light meals, to enjoy inside or on the terrace facing the garden.",
+      "p1.alt":"Comfortable reading area: enveloping armchairs, a long wooden counter along the windows and white pendant lights",
+      "p2.t":"The first floor",
+      "p2.d":"The realm of stories. Comics, DVDs, novels and fiction, arts: the collections unfold in open access, among shelves and impromptu seating.",
+      "p2.c1":"Comics","p2.c2":"Cinema · DVD","p2.c3":"Novels &amp; fiction","p2.c4":"Arts","p2.c5":"Magazines",
+      "p2.alt":"View of the atrium and the walkways serving the collection areas",
+      "p3.t":"The second floor",
+      "p3.d":"The floor of screens and learning: a self-study room with twelve workstations, a video-game area, Cinérama for watching films, and the spaces of the Var departmental media library.",
+      "p3.c1":"Self-study · 12 stations","p3.c2":"Video games","p3.c3":"Cinérama","p3.c4":"Board games","p3.c5":"Professional training",
+      "p3.note":"Computers freely available on every level for browsing the catalogue, the media-library website or the internet.",
+      "p3.alt":"Interior of the media library, plays of light and reading furniture",
+      "gal1.cap":"The forecourt at blue hour · © Lisa Ricciotti",
+      "gal1.alt":"Forecourt of the media library at dusk, the contemporary facade facing the illuminated chapel",
+      "gal2.cap":"Reading, working, doing nothing · © D. Huguenin",
+      "gal2.alt":"Reading room with enveloping armchairs along the bay windows",
+      "pr.label":"Practical information","pr.title":"Come,<br>come back, <em>stay</em>",
+      "pr.body":"Entry is free. Borrowing is open to all members of the Toulon media-library network.",
+      "day0":"Sunday","day1":"Monday","day2":"Tuesday","day3":"Wednesday","day4":"Thursday","day5":"Friday","day6":"Saturday",
+      "closed":"Closed","today":"today",
+      "pr.note":"Indicative opening hours, subject to seasonal change. Check the network website before your visit.",
+      "ad.k":"Address","ad.v":"5 rue Chalucet<br>83000 Toulon",
+      "ad.s":"Creativity and Knowledge District, facing the Alexandre I garden.",
+      "tel.k":"Phone","mail.k":"Email","bus.k":"By bus",
+      "bus.s":"Lines 1, 2, 6, 10, 11, 18, 20, 36A, 36B, 40 and 191 — <strong>Peri / Obs</strong> stop.",
+      "btn.map":"View on the map","btn.net":"The network",
+      "foot.sub":"Toulon · Media-library network","foot.explore":"Explore","foot.elsewhere":"Elsewhere",
+      "foot.a1":"Media-library website","foot.a2":"City of Toulon","foot.a3":"Chalucet district",
+      "foot.credits":"Unofficial presentation page, based on public information. Photographs: © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.",
+      "foot.design":"Design &amp; art direction · <strong>Laurent Pinson</strong>",
+      "foot.copy":"© <span id=\"year\">2026</span> · Made with care in Toulon",
+      "top":"Back to top"
+    },
+    ru: {
+      "skip":"Перейти к содержанию",
+      "nav.home":"Медиатека Шалюсе, на главную",
+      "nav.primary":"Основная навигация",
+      "nav.lieu":"Место","nav.architecture":"Архитектура","nav.espaces":"Пространства","nav.pratique":"Практика",
+      "nav.menu":"Меню","lang.aria":"Язык",
+      "hero.alt":"Медиатека Шалюсе в сумерках: современный фасад из белого бетона и неоклассическая часовня",
+      "hero.eyebrow":"Тулон · Квартал творчества и знаний",
+      "hero.title":"Медиатека<br><em>Шалюсе</em>",
+      "hero.lede":"Третье место в самом сердце города, где больничное наследие встречается с современной архитектурой — и куда приходят не только читать, но и просто побыть.",
+      "hero.tag":"Открыта с января 2020 года · 5, rue Chalucet",
+      "hero.cta":"Узнать больше",
+      "intro.label":"Место",
+      "intro.title":"Библиотека,<br>которую проходишь<br><em>как город</em>",
+      "intro.p1":"На возвышенности в центре города, там, где когда-то стояла больница Шарите, медиатека Шалюсе занимает бывшую больничную пустошь площадью 3,5 гектара, ставшую одним из самых оживлённых районов Тулона.",
+      "intro.p2":"Вокруг неё: Высшая школа искусства и дизайна, бизнес-школа Kedge, школа Camondo, цифровой инкубатор, жильё, офисы — и сад Александра&nbsp;I площадью 20&nbsp;000&nbsp;м², зелёные лёгкие района. Медиатека — точка встречи всего этого.",
+      "intro.p3":"Задуманная как <strong>третье место</strong> по-французски, она не ограничивается выдачей документов: здесь работают, играют, смотрят кино, слушают лекции, пьют кофе лицом к деревьям.",
+      "intro.quote":"«Место, куда входят за книгой, а остаются ради атмосферы».",
+      "intro.quoteBy":"— Дух третьего места",
+      "intro.alt":"Внутренний атриум медиатеки: стеклянные фонари, переходы, светлое дерево и белые подвесные светильники",
+      "intro.cap":"Атриум · световой колодец, пронизывающий все три уровня",
+      "pillar1.t":"Читать и брать","pillar1.d":"Книги, комиксы, журналы, CD и DVD для всех возрастов — в открытом доступе и на дом.",
+      "pillar2.t":"Делать и учиться","pillar2.d":"Самообразование, цифровые мастерские, видеоигры, настольные игры, показы и лекции.",
+      "pillar3.t":"Встречаться","pillar3.d":"Культурное кафе с выходом в сад, «пузырь сказок», аудиториум, часовня-выставка.",
+      "stats.aria":"Медиатека в цифрах",
+      "s1.l":"Квадратных метров на трёх уровнях","s2.l":"Уровня + аудиториум",
+      "s3.l":"Сад Александра I","s4.l":"Год открытия для публики",
+      "arch.label":"Архитектура","arch.alt":"Воссозданный неоклассический фасад медиатеки из белого бетона, в симметрии с историческим крылом",
+      "arch.stamp":"<b>Коринн Веццони</b> и партнёры<br>Архитектор · 2020",
+      "arch.title":"Новое обнимает<br><em>старое</em>",
+      "arch.p1":"Три здания внесены в перечень исторических памятников: <strong>часовня</strong> и входной павильон XIX века, а также <strong>восточное крыло</strong> бывшего госпиталя, возведённое в XVII веке.",
+      "arch.p2":"Вместо того чтобы изолировать их, проект возвращает их в центр. Новое крыло из <strong>белого бетона</strong> восстанавливает утраченную симметрию — западное крыло было разрушено во время Второй мировой войны — и продолжает неоклассическую композицию в решительно современном языке.",
+      "arch.p3":"С одной стороны — память: камень, часовня, исторический сад. С другой — движение: большие окна, прозрачность, средиземноморский свет.",
+      "arch.y1":"XVII в.","arch.t1":"Больница Шарите, затем госпиталь Шалюсе",
+      "arch.y2":"1854","arch.t2":"Расширение и преобразование в больницу Шалюсе",
+      "arch.y3":"1944","arch.t3":"Разрушение западного крыла при бомбардировках",
+      "arch.y4":"2015","arch.t4":"Конкурс на застройку пустоши площадью 3,5 га",
+      "arch.y5":"2020","arch.t5":"Открытие медиатеки для публики",
+      "sp.label":"Пространства","sp.title":"Четыре уровня,<br>тысяча способов <em>быть здесь</em>",
+      "sp.tabsAria":"Уровни медиатеки",
+      "tab0":"Цокольный","tab1":"1-й этаж","tab2":"2-й этаж","tab3":"3-й этаж",
+      "p0.t":"Цокольный этаж",
+      "p0.d":"Этаж слова и зрелища. Аудиториум принимает лекции, встречи и показы; рядом — трансформируемое событийное пространство.",
+      "p0.c1":"Аудиториум","p0.c2":"Событийное пространство","p0.c3":"Лекции","p0.c4":"Встречи",
+      "p0.alt":"«Пузырь чтения» — деревянный кокон с подушками в детской зоне",
+      "p1.t":"Первый этаж",
+      "p1.d1":"Порог, свет, жизнь района. Здесь приёмная и новости, культурное кафе с выходом в сад, пространство для малышей и любительские культурные практики.",
+      "p1.d2":"Отреставрированная часовня становится выставочным пространством: каменный ларец для взглядов и образов.",
+      "p1.c1":"Приём и новости","p1.c2":"Культурное кафе","p1.c3":"Малыши","p1.c4":"Любительские практики","p1.c5":"Часовня · выставки",
+      "p1.note":"Культурное кафе предлагает напитки и лёгкие закуски — на месте или на террасе перед садом.",
+      "p1.alt":"Уютная зона чтения: мягкие кресла, длинная деревянная стойка вдоль окон и белые подвесные светильники",
+      "p2.t":"Второй этаж",
+      "p2.d":"Царство историй. Комиксы, DVD, романы и художественная литература, искусство: фонды открыты, между стеллажами и импровизированными сиденьями.",
+      "p2.c1":"Комиксы","p2.c2":"Кино · DVD","p2.c3":"Романы и проза","p2.c4":"Искусство","p2.c5":"Журналы",
+      "p2.alt":"Вид на атриум и переходы, ведущие к зонам фондов",
+      "p3.t":"Третий этаж",
+      "p3.d":"Этаж экранов и обучения: зал самообразования на двенадцать рабочих мест, зона видеоигр, Cinérama для просмотра фильмов и пространства департаментской медиатеки Вар.",
+      "p3.c1":"Самообразование · 12 мест","p3.c2":"Видеоигры","p3.c3":"Cinérama","p3.c4":"Настольные игры","p3.c5":"Профессиональное обучение",
+      "p3.note":"Компьютеры в свободном доступе на всех уровнях — для каталога, сайта медиатек и интернета.",
+      "p3.alt":"Интерьер медиатеки: игра света и мебель для чтения",
+      "gal1.cap":"Парадная площадь в синий час · © Lisa Ricciotti",
+      "gal1.alt":"Площадь перед медиатекой в сумерках: современный фасад напротив освещённой часовни",
+      "gal2.cap":"Читать, работать, ничего не делать · © D. Huguenin",
+      "gal2.alt":"Читальный зал с мягкими креслами вдоль панорамных окон",
+      "pr.label":"Практическая информация","pr.title":"Прийти,<br>вернуться, <em>остаться</em>",
+      "pr.body":"Вход свободный и бесплатный. Брать документы на дом могут все записавшиеся читатели сети медиатек Тулона.",
+      "day0":"Воскресенье","day1":"Понедельник","day2":"Вторник","day3":"Среда","day4":"Четверг","day5":"Пятница","day6":"Суббота",
+      "closed":"Закрыто","today":"сегодня",
+      "pr.note":"Часы работы ориентировочные и могут меняться по сезону. Уточняйте на сайте сети перед визитом.",
+      "ad.k":"Адрес","ad.v":"5, rue Chalucet<br>83000 Тулон",
+      "ad.s":"Квартал творчества и знаний, напротив сада Александра&nbsp;I.",
+      "tel.k":"Телефон","mail.k":"Эл. почта","bus.k":"На автобусе",
+      "bus.s":"Маршруты 1, 2, 6, 10, 11, 18, 20, 36A, 36B, 40 и 191 — остановка <strong>Peri / Obs</strong>.",
+      "btn.map":"Посмотреть на карте","btn.net":"Сеть медиатек",
+      "foot.sub":"Тулон · Сеть медиатек","foot.explore":"Исследовать","foot.elsewhere":"Другое",
+      "foot.a1":"Сайт медиатек","foot.a2":"Город Тулон","foot.a3":"Квартал Шалюсе",
+      "foot.credits":"Неофициальная презентационная страница, созданная на основе открытых данных. Фотографии: © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.",
+      "foot.design":"Дизайн и арт-дирекшн · <strong>Laurent Pinson</strong>",
+      "foot.copy":"© <span id=\"year\">2026</span> · Сделано с заботой в Тулоне",
+      "top":"Вернуться наверх"
+    },
+    zh: {
+      "skip":"跳到主要内容",
+      "nav.home":"沙吕塞媒体图书馆，首页",
+      "nav.primary":"主导航",
+      "nav.lieu":"场所","nav.architecture":"建筑","nav.espaces":"空间","nav.pratique":"实用信息",
+      "nav.menu":"菜单","lang.aria":"语言",
+      "hero.alt":"暮色中的沙吕塞媒体图书馆：白色混凝土当代立面与新古典礼拜堂相对",
+      "hero.eyebrow":"土伦 · 创意与知识街区",
+      "hero.title":"沙吕塞<br><em>媒体图书馆</em>",
+      "hero.lede":"城市核心的第三空间——医疗遗产与当代建筑在此相遇，人们来这里不仅为阅读，也为停留。",
+      "hero.tag":"2020 年 1 月开放 · Chalucet 街 5 号",
+      "hero.cta":"探索",
+      "intro.label":"场所",
+      "intro.title":"一座<br>可以像城市一样<br><em>穿行的图书馆</em>",
+      "intro.p1":"在市中心的高处，昔日慈善医院所在地，沙吕塞媒体图书馆占据一片 3.5 公顷的旧医疗用地，这里如今已成为土伦最活跃的街区之一。",
+      "intro.p2":"四周是：高等艺术与设计学院、Kedge 商学院、Camondo 学校、数字孵化器、住宅与办公楼——以及 20&nbsp;000&nbsp;平方米的亚历山大一世花园，街区的绿肺。媒体图书馆正是这一切的交汇点。",
+      "intro.p3":"它被设计为法式<strong>第三空间</strong>，远不止借阅：人们在这里工作、游戏、看电影、听讲座，面对树木喝一杯咖啡。",
+      "intro.quote":"「一个为书而来、因氛围而留的地方。」",
+      "intro.quoteBy":"— 第三空间的精神",
+      "intro.alt":"媒体图书馆内部中庭：玻璃天窗、连桥、浅色木材与白色吊灯",
+      "intro.cap":"中庭 · 贯通三层的光井",
+      "pillar1.t":"阅读与借阅","pillar1.d":"面向各年龄段的图书、漫画、期刊、CD 和 DVD，开架自由取阅并可外借。",
+      "pillar2.t":"动手与学习","pillar2.d":"自主学习、数字工作坊、电子游戏、桌游、放映与讲座。",
+      "pillar3.t":"相聚","pillar3.d":"面向花园的文化咖啡馆、故事泡泡屋、报告厅、用作展览的礼拜堂。",
+      "stats.aria":"媒体图书馆数据",
+      "s1.l":"分布于三层的使用面积","s2.l":"楼层 + 一个报告厅",
+      "s3.l":"亚历山大一世花园","s4.l":"向公众开放的年份",
+      "arch.label":"建筑","arch.alt":"以白色混凝土重建的媒体图书馆新古典立面，与历史翼楼对称",
+      "arch.stamp":"<b>Corinne Vezzoni</b> 及合伙人<br>建筑师 · 2020",
+      "arch.title":"新建筑拥抱<br><em>旧时光</em>",
+      "arch.p1":"三座建筑被列入历史古迹名录：19 世纪的<strong>礼拜堂</strong>与入口馆，以及建于 17 世纪的旧济贫院<strong>东翼</strong>。",
+      "arch.p2":"项目并未将它们隔离，而是重新置于中心。一道<strong>白色混凝土</strong>新翼重建了失去的对称——西翼在二战中毁于轰炸——并以坚定的当代语言延续新古典的秩序。",
+      "arch.p3":"一侧是记忆：石头、礼拜堂、历史花园。另一侧是流动：大窗、通透、地中海的光。",
+      "arch.y1":"17 世纪","arch.t1":"慈善医院，后为沙吕塞济贫院",
+      "arch.y2":"1854","arch.t2":"扩建并改为沙吕塞医院",
+      "arch.y3":"1944","arch.t3":"西翼在轰炸中被毁",
+      "arch.y4":"2015","arch.t4":"3.5 公顷用地的城市设计竞赛",
+      "arch.y5":"2020","arch.t5":"媒体图书馆向公众开放",
+      "sp.label":"空间","sp.title":"四个楼层，<br>一千种 <em>在场方式</em>",
+      "sp.tabsAria":"媒体图书馆楼层",
+      "tab0":"地下一层","tab1":"一层","tab2":"二层","tab3":"三层",
+      "p0.t":"地下一层",
+      "p0.d":"言语与演出的楼层。报告厅承办讲座、对谈与放映，另有多功能活动空间。",
+      "p0.c1":"报告厅","p0.c2":"活动空间","p0.c3":"讲座","p0.c4":"对谈",
+      "p0.alt":"儿童区的木制「阅读泡泡屋」，内衬坐垫",
+      "p1.t":"一层",
+      "p1.d1":"门槛、光与街区的日常。这里有接待处与资讯、面向花园的文化咖啡馆、幼儿空间和业余文化实践区。",
+      "p1.d2":"修复后的礼拜堂成为展览空间：为目光与影像打造的石头容器。",
+      "p1.c1":"接待与资讯","p1.c2":"文化咖啡馆","p1.c3":"幼儿空间","p1.c4":"业余实践","p1.c5":"礼拜堂 · 展览",
+      "p1.note":"文化咖啡馆提供饮品与简餐，可在店内或面向花园的露台享用。",
+      "p1.alt":"舒适的阅读区：包裹式扶手椅、沿窗的长木吧台与白色吊灯",
+      "p2.t":"二层",
+      "p2.d":"故事的王国。漫画、DVD、小说与虚构作品、艺术：馆藏开架陈列，书架之间散落着随性的座位。",
+      "p2.c1":"漫画","p2.c2":"电影 · DVD","p2.c3":"小说与虚构","p2.c4":"艺术","p2.c5":"期刊",
+      "p2.alt":"中庭与通往馆藏区的连桥",
+      "p3.t":"三层",
+      "p3.d":"屏幕与学习的楼层：配备十二个座位的自主学习室、电子游戏区、用于观影的 Cinérama，以及瓦尔省媒体图书馆的空间。",
+      "p3.c1":"自主学习 · 12 个座位","p3.c2":"电子游戏","p3.c3":"Cinérama","p3.c4":"桌游","p3.c5":"职业培训",
+      "p3.note":"各楼层均设有自由使用的电脑，可查询目录、媒体图书馆网站或上网。",
+      "p3.alt":"媒体图书馆内部空间、光影与阅读家具",
+      "gal1.cap":"蓝调时刻的前广场 · © Lisa Ricciotti",
+      "gal1.alt":"暮色中的媒体图书馆前广场，当代立面映衬着亮灯的礼拜堂",
+      "gal2.cap":"阅读、工作、什么也不做 · © D. Huguenin",
+      "gal2.alt":"阅读厅，沿落地窗的包裹式扶手椅",
+      "pr.label":"实用信息","pr.title":"前来，<br>再来，<em>停留</em>",
+      "pr.body":"免费入场。土伦媒体图书馆网络的所有注册读者均可外借文献。",
+      "day0":"星期日","day1":"星期一","day2":"星期二","day3":"星期三","day4":"星期四","day5":"星期五","day6":"星期六",
+      "closed":"闭馆","today":"今天",
+      "pr.note":"开放时间为参考，可能随季节调整。来访前请查阅网络官网。",
+      "ad.k":"地址","ad.v":"Chalucet 街 5 号<br>83000 土伦",
+      "ad.s":"创意与知识街区，面对亚历山大一世花园。",
+      "tel.k":"电话","mail.k":"电子邮件","bus.k":"公交",
+      "bus.s":"1、2、6、10、11、18、20、36A、36B、40 和 191 路 — <strong>Peri / Obs</strong> 站。",
+      "btn.map":"在地图上查看","btn.net":"媒体图书馆网络",
+      "foot.sub":"土伦 · 媒体图书馆网络","foot.explore":"探索","foot.elsewhere":"其他",
+      "foot.a1":"媒体图书馆网站","foot.a2":"土伦市","foot.a3":"沙吕塞街区",
+      "foot.credits":"非官方介绍页面，依据公开资料制作。摄影：© Lisa Ricciotti、© D. Huguenin / Vezzoni &amp; Associés、Enssib、Infociments。",
+      "foot.design":"设计与艺术指导 · <strong>Laurent Pinson</strong>",
+      "foot.copy":"© <span id=\"year\">2026</span> · 于土伦用心制作",
+      "top":"返回顶部"
+    }
+  };
+
+  var META = {
+    fr: {title:"Médiathèque Chalucet — Toulon", desc:"La médiathèque Chalucet, troisième lieu culturel au cœur de Toulon : 4 800 m², un patrimoine hospitalier réinventé par Corinne Vezzoni, un jardin de 20 000 m², des collections et des espaces pour tous."},
+    en: {title:"Chalucet Media Library — Toulon", desc:"The Chalucet media library, a third cultural place in the heart of Toulon: 4,800 m², hospital heritage reinvented by Corinne Vezzoni, a 20,000 m² garden, collections and spaces for everyone."},
+    ru: {title:"Медиатека Шалюсе — Тулон", desc:"Медиатека Шалюсе — третье культурное место в центре Тулона: 4 800 м², больничное наследие, переосмысленное Коринн Веццони, сад площадью 20 000 м², фонды и пространства для всех."},
+    zh: {title:"沙吕塞媒体图书馆 — 土伦", desc:"沙吕塞媒体图书馆，土伦市中心的第三文化空间：4 800 平方米，由 Corinne Vezzoni 重塑的医疗遗产，20 000 平方米花园，以及面向所有人的馆藏与空间。"}
+  };
+
+  var LOCALES = {fr:"fr-FR", en:"en-GB", ru:"ru-RU", zh:"zh-CN"};
+  var KEYS = ["fr","en","ru","zh"];
+  var LANG_KEY = "chalucet-lang";
+  var current = "fr";
+
+  function fmt(n, sep){
+    try { return Number(n).toLocaleString(LOCALES[current] || "fr-FR"); }
+    catch(e){ return sep ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") : String(n); }
+  }
+
+  function markToday(){
+    var today = new Date().getDay();
+    var row = document.querySelector('#hours li[data-day="' + today + '"]');
+    var old = document.querySelectorAll(".today-badge");
+    for(var i=0;i<old.length;i++){ if(old[i].parentNode) old[i].parentNode.removeChild(old[i]); }
+    if(!row) return;
+    var dayEl = row.querySelector(".d");
+    if(!dayEl) return;
+    var badge = document.createElement("span");
+    badge.className = "today-badge";
+    badge.textContent = " · " + (I18N[current]["today"] || "");
+    dayEl.appendChild(badge);
+  }
+
+  function applyLang(code){
+    if(KEYS.indexOf(code) === -1) code = "fr";
+    current = code;
+    var d = I18N[code] || I18N.fr, fb = I18N.fr;
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for(var i=0;i<nodes.length;i++){
+      var k = nodes[i].getAttribute("data-i18n");
+      var v = (d[k] != null) ? d[k] : fb[k];
+      if(v != null) nodes[i].innerHTML = v;
+    }
+    var arias = document.querySelectorAll("[data-i18n-aria]");
+    for(var j=0;j<arias.length;j++){
+      var ka = arias[j].getAttribute("data-i18n-aria");
+      var va = (d[ka] != null) ? d[ka] : fb[ka];
+      if(va != null) arias[j].setAttribute("aria-label", va);
+    }
+
+    document.documentElement.lang = code;
+    document.title = (META[code] || META.fr).title;
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", (META[code] || META.fr).desc);
+
+    var btns = document.querySelectorAll(".langs button");
+    for(var b=0;b<btns.length;b++){
+      btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === code ? "true" : "false");
+    }
+
+    var cnts = document.querySelectorAll(".count");
+    for(var c=0;c<cnts.length;c++){
+      if(cnts[c].dataset.anim) continue;
+      var n = parseInt(cnts[c].dataset.to, 10);
+      cnts[c].textContent = cnts[c].dataset.sep ? fmt(n, cnts[c].dataset.sep) : String(n);
+    }
+
+    markToday();
+
+    try { localStorage.setItem(LANG_KEY, code); } catch(e){}
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set("lang", code);
+      history.replaceState(null, "", url.pathname + "?" + url.searchParams.toString() + url.hash);
+    } catch(e){}
+  }
+
+  /* initial language: ?lang= > localStorage > default fr */
+  (function initLang(){
+    var q = "";
+    try { q = new URLSearchParams(window.location.search).get("lang") || ""; } catch(e){}
+    var stored = "";
+    try { stored = localStorage.getItem(LANG_KEY) || ""; } catch(e){}
+    applyLang(q || stored || "fr");
+
+    var btns = document.querySelectorAll(".langs button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){
+        applyLang(this.getAttribute("data-lang"));
+      });
+    }
+  })();
+
+  /* ===== page behaviour ===== */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* nav state + progress */
   var nav = document.getElementById("nav"),
       bar = document.getElementById("progress"),
       heroBg = document.getElementById("heroBg"),
@@ -692,7 +1148,6 @@
     window.scrollTo({top:0, behavior: reduce ? "auto" : "smooth"});
   });
 
-  /* mobile menu */
   var toggle = document.getElementById("navToggle"), menu = document.getElementById("menu");
   toggle.addEventListener("click", function(){
     var open = menu.classList.toggle("open");
@@ -702,7 +1157,6 @@
     if(e.target.closest("a")){ menu.classList.remove("open"); toggle.setAttribute("aria-expanded","false"); }
   });
 
-  /* reveal */
   var revs = document.querySelectorAll(".reveal");
   if("IntersectionObserver" in window && !reduce){
     var ro = new IntersectionObserver(function(entries){
@@ -711,13 +1165,11 @@
       });
     }, {threshold:0.14, rootMargin:"0px 0px -8% 0px"});
     revs.forEach(function(el){ ro.observe(el); });
-    /* filet de sécurité : rien ne reste invisible */
     setTimeout(function(){ revs.forEach(function(el){ el.classList.add("in"); }); }, 3500);
   } else {
     revs.forEach(function(el){ el.classList.add("in"); });
   }
 
-  /* active nav link */
   var links = Array.prototype.slice.call(document.querySelectorAll(".nav a.lnk"));
   var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
   if("IntersectionObserver" in window){
@@ -731,20 +1183,21 @@
     sections.forEach(function(s){ so.observe(s); });
   }
 
-  /* counters */
   var counts = document.querySelectorAll(".count");
   function animate(el){
     var to = parseInt(el.dataset.to, 10),
         sep = el.dataset.sep || "",
         start = null, dur = 1500;
-    if(reduce){ el.textContent = to.toLocaleString("fr-FR"); return; }
+    if(reduce){ el.textContent = fmt(to, sep); return; }
+    el.dataset.anim = "1";
     function step(ts){
       if(!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
       var val = Math.round(to * eased);
-      el.textContent = sep ? val.toLocaleString("fr-FR") : String(val);
+      el.textContent = sep ? fmt(val, sep) : String(val);
       if(p < 1) requestAnimationFrame(step);
+      else delete el.dataset.anim;
     }
     requestAnimationFrame(step);
   }
@@ -755,7 +1208,6 @@
     counts.forEach(function(c){ co.observe(c); });
   } else { counts.forEach(animate); }
 
-  /* tabs */
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab")),
       panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
   function select(i){
@@ -772,13 +1224,12 @@
     });
   });
 
-  /* today */
-  var today = new Date().getDay();
-  var row = document.querySelector('#hours li[data-day="' + today + '"]');
-  if(row){
-    row.classList.add("today");
-    if(today === 1) row.classList.add("closed");
+  var todayRow = document.querySelector('#hours li[data-day="' + new Date().getDay() + '"]');
+  if(todayRow){
+    todayRow.classList.add("today");
+    if(new Date().getDay() === 1) todayRow.classList.add("closed");
   }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
 </script>
