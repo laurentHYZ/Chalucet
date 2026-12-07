@@ -11,10 +11,10 @@ Page de présentation de la médiathèque Chalucet (Toulon) : un lieu culturel i
 
 ## Langues
 
-La page existe en **français** (par défaut), **anglais**, **russe**, **chinois** et **japonais**. Les sélecteurs FR / EN / RU / 中文 / 日本語 sont présents à deux endroits : dans la barre de navigation et dans le pied de page.
+La page existe en **français** (par défaut), **anglais**, **russe**, **chinois**, **japonais**, **finnois** et **thaï**. Les sélecteurs FR / EN / RU / 中文 / 日本語 / FI / ไทย sont présents à deux endroits : dans la barre de navigation et dans le pied de page.
 
 - Choix mémorisé dans `localStorage` (`chalucet-lang`) ;
-- langue forçable par l'URL : `?lang=en`, `?lang=ru`, `?lang=zh`, `?lang=ja` ;
+- langue forçable par l'URL : `?lang=en`, `?lang=ru`, `?lang=zh`, `?lang=ja`, `?lang=fi`, `?lang=th` ;
 - balises `hreflang` déclarées dans l'en-tête (dont `x-default` sur le français).
 
 Les traductions vivent dans l'objet `I18N` du script en bas de `index.html` : chaque texte du HTML porte un attribut `data-i18n="clé"` (ou `data-i18n-aria` pour les libellés d'accessibilité). Pour ajouter une langue, ajouter une entrée dans `I18N`, dans `META`, dans `LOCALES` et dans `KEYS`, puis un bouton dans les deux sélecteurs (`data-lang="…"`).
