@@ -4,7 +4,6 @@
 .gitattributes
 Dockerfile
 .dockerignore
-nginx.conf
 README.md
 dev-environment-guide.md
 *.md
