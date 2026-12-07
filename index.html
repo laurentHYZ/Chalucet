@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="en" href="?lang=en">
 <link rel="alternate" hreflang="ru" href="?lang=ru">
 <link rel="alternate" hreflang="zh" href="?lang=zh">
+<link rel="alternate" hreflang="ja" href="?lang=ja">
 <link rel="alternate" hreflang="x-default" href="?lang=fr">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,10 +181,17 @@
     font-family:var(--serif);float:left;font-size:3.6em;line-height:.78;
     padding:.09em .12em 0 0;color:var(--terra);font-weight:400
   }
-  html[lang="zh"] .drop::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
+  html[lang="zh"] .drop::first-letter,
+  html[lang="ja"] .drop::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
   html[lang="ru"] .eyebrow,
   html[lang="ru"] .label,
   html[lang="ru"] .nav a.lnk{letter-spacing:.1em}
+  html[lang="ja"]{
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  }
+  html[lang="ja"] .hero h1{font-size:clamp(2.7rem,8.5vw,6.6rem);line-height:1.08;letter-spacing:0}
+  html[lang="ja"] h2{line-height:1.22}
+  html[lang="ja"] .panel h3{line-height:1.3}
   .btn{
     display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;
     font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
@@ -463,6 +471,8 @@
       <button type="button" data-lang="ru" aria-pressed="false" title="Русский" lang="ru">RU</button>
       <span class="sep" aria-hidden="true"></span>
       <button type="button" data-lang="zh" aria-pressed="false" title="中文" lang="zh">中文</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="ja" aria-pressed="false" title="日本語" lang="ja">日本語</button>
     </div>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menu" data-i18n="nav.menu">Menu</button>
   </div>
@@ -734,6 +744,8 @@
       <button type="button" data-lang="ru" aria-pressed="false" lang="ru">RU</button>
       <span class="sep" aria-hidden="true"></span>
       <button type="button" data-lang="zh" aria-pressed="false" lang="zh">中文</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
     </div>
   </div>
 </footer>
@@ -1069,6 +1081,87 @@
       "foot.design":"设计与艺术指导 · <strong>Laurent Pinson</strong>",
       "foot.copy":"© <span id=\"year\">2026</span> · 于土伦用心制作",
       "top":"返回顶部"
+    },
+    ja: {
+      "skip":"コンテンツへスキップ",
+      "nav.home":"シャリュセメディアテーク、ホーム",
+      "nav.primary":"メインナビゲーション",
+      "nav.lieu":"この場所","nav.architecture":"建築","nav.espaces":"空間","nav.pratique":"利用案内",
+      "nav.menu":"メニュー","lang.aria":"言語",
+      "hero.alt":"夕暮れのシャリュセメディアテーク。白いコンクリートの現代的なファサードと新古典主義の礼拝堂",
+      "hero.eyebrow":"トゥーロン · 創造と知の地区",
+      "hero.title":"メディアテーク<br><em>シャリュセ</em>",
+      "hero.lede":"街の中心にある第三の場所。病院の歴史的遺産と現代建築が出会い、読むためにも、ただ滞在するためにも訪れる場所です。",
+      "hero.tag":"2020年1月開館 · Chalucet通り5番地",
+      "hero.cta":"見る",
+      "intro.label":"この場所",
+      "intro.title":"街のように<br>歩き抜ける<br><em>図書館</em>",
+      "intro.p1":"市街中心部の高台、かつて慈善病院が建っていた場所に、シャリュセメディアテークは3.5ヘクタールの旧病院跡を占め、今ではトゥーロンで最も活気ある街区のひとつとなっています。",
+      "intro.p2":"周囲には高等美術デザイン学校、Kedgeビジネススクール、カモンド校、デジタル・インキュベーター、住宅やオフィス、そして20&nbsp;000&nbsp;m²のアレクサンドル1世庭園があります。メディアテークはそのすべての交差点です。",
+      "intro.p3":"フランス流の<strong>サードプレイス</strong>として設計され、資料の貸出だけにとどまりません。働き、遊び、映画を観て、講演を聴き、木々を眺めながらコーヒーを飲む場所です。",
+      "intro.quote":"「一冊の本のために入り、その空気に留まる場所。」",
+      "intro.quoteBy":"— サードプレイスの精神",
+      "intro.alt":"メディアテーク内部のアトリウム：ガラス屋根、連絡橋、明るい木材と白いペンダントライト",
+      "intro.cap":"アトリウム · 3層を貫く光の吹き抜け",
+      "pillar1.t":"読む・借りる","pillar1.d":"あらゆる世代向けの本、漫画、雑誌、CD、DVDを開架で自由に閲覧・貸出。",
+      "pillar2.t":"つくる・学ぶ","pillar2.d":"自主学習、デジタルワークショップ、テレビゲーム、ボードゲーム、上映会、講演。",
+      "pillar3.t":"集う","pillar3.d":"庭に開かれた文化カフェ、お話のドーム、オーディトリアム、展示に使われる礼拝堂。",
+      "stats.aria":"数字で見るメディアテーク",
+      "s1.l":"3層にわたる延床面積","s2.l":"フロア＋オーディトリアム",
+      "s3.l":"アレクサンドル1世庭園","s4.l":"一般公開された年",
+      "arch.label":"建築","arch.alt":"白いコンクリートで再現されたメディアテークの新古典主義のファサード。歴史的翼と対称をなす",
+      "arch.stamp":"<b>Corinne Vezzoni</b> &amp; アソシエイツ<br>建築家 · 2020",
+      "arch.title":"新しさが<br><em>古さと寄り添う</em>",
+      "arch.p1":"3つの建物が歴史的記念物目録に登録されています。19世紀の<strong>礼拝堂</strong>と入口棟、そして17世紀に建てられた旧施療院の<strong>東翼</strong>です。",
+      "arch.p2":"プロジェクトはそれらを切り離すのではなく、再び中心に据えます。<strong>白いコンクリート</strong>の新しい翼が、第二次世界大戦で失われた西翼の対称性を回復し、新古典主義の秩序を現代の語彙で引き継ぎます。",
+      "arch.p3":"一方には記憶：石、礼拝堂、歴史ある庭。もう一方には動き：大きな窓、透明感、地中海の光。",
+      "arch.y1":"17世紀","arch.t1":"慈善病院、のちシャリュセ施療院",
+      "arch.y2":"1854","arch.t2":"拡張されシャリュセ病院に",
+      "arch.y3":"1944","arch.t3":"空爆により西翼が破壊",
+      "arch.y4":"2015","arch.t4":"3.5ヘクタールの跡地での都市計画コンペ",
+      "arch.y5":"2020","arch.t5":"メディアテークが一般公開",
+      "sp.label":"空間","sp.title":"4つのフロア、<br>千通りの <em>過ごし方</em>",
+      "sp.tabsAria":"メディアテークのフロア",
+      "tab0":"地下1階","tab1":"1階","tab2":"2階","tab3":"3階",
+      "p0.t":"地下1階",
+      "p0.d":"言葉と演目のフロア。オーディトリアムでは講演、対談、上映が行われ、可変式のイベントスペースも備わります。",
+      "p0.c1":"オーディトリアム","p0.c2":"イベントスペース","p0.c3":"講演","p0.c4":"対談",
+      "p0.alt":"絵本エリアにある木製の「読書ドーム」。クッションが敷き詰められている",
+      "p1.t":"1階",
+      "p1.d1":"入口、光、街区の暮らし。受付とお知らせ、庭に開かれた文化カフェ、乳幼児スペース、アマチュア文化活動のエリアがあります。",
+      "p1.d2":"修復された礼拝堂は展示空間に。視線と映像のための石の器です。",
+      "p1.c1":"受付・お知らせ","p1.c2":"文化カフェ","p1.c3":"乳幼児スペース","p1.c4":"アマチュア活動","p1.c5":"礼拝堂 · 展示",
+      "p1.note":"文化カフェでは飲み物と軽食を提供しています。店内または庭に面したテラスでお召し上がりください。",
+      "p1.alt":"快適な閲覧エリア：包み込むような肘掛け椅子、窓沿いの長い木のカウンター、白いペンダントライト",
+      "p2.t":"2階",
+      "p2.d":"物語の王国。漫画、DVD、小説・フィクション、芸術。コレクションが開架で広がり、書架の間には気ままな座席があります。",
+      "p2.c1":"漫画","p2.c2":"映画 · DVD","p2.c3":"小説・フィクション","p2.c4":"芸術","p2.c5":"雑誌",
+      "p2.alt":"アトリウムと、コレクションスペースを結ぶ連絡橋",
+      "p3.t":"3階",
+      "p3.d":"スクリーンと学びのフロア：12席の自主学習室、テレビゲームエリア、映画鑑賞用のCinérama、そしてヴァール県メディアテークのスペース。",
+      "p3.c1":"自主学習 · 12席","p3.c2":"テレビゲーム","p3.c3":"Cinérama","p3.c4":"ボードゲーム","p3.c5":"職業訓練",
+      "p3.note":"各フロアに自由に使えるパソコンがあり、目録やメディアテークのサイトの閲覧、インターネット利用ができます。",
+      "p3.alt":"メディアテークの内部空間、光と影、閲覧用の家具",
+      "gal1.cap":"ブルーアワーの前庭 · © Lisa Ricciotti",
+      "gal1.alt":"夕暮れのメディアテーク前庭。現代的なファサードと灯りのともる礼拝堂",
+      "gal2.cap":"読む、働く、何もしない · © D. Huguenin",
+      "gal2.alt":"閲覧室と、窓辺に並ぶ包み込むような肘掛け椅子",
+      "pr.label":"利用案内","pr.title":"来る、<br>また来る、<em>留まる</em>",
+      "pr.body":"入館は自由で無料です。資料の貸出はトゥーロンのメディアテークネットワークに登録したすべての方が利用できます。",
+      "day0":"日曜日","day1":"月曜日","day2":"火曜日","day3":"水曜日","day4":"木曜日","day5":"金曜日","day6":"土曜日",
+      "closed":"休館","today":"本日",
+      "pr.note":"開館時間は目安であり、季節により変更される場合があります。ご来館前にネットワークの公式サイトでご確認ください。",
+      "ad.k":"住所","ad.v":"Chalucet通り5番地<br>83000 トゥーロン",
+      "ad.s":"創造と知の地区、アレクサンドル1世庭園の向かい。",
+      "tel.k":"電話","mail.k":"メール","bus.k":"バス",
+      "bus.s":"1、2、6、10、11、18、20、36A、36B、40、191系統 — <strong>Peri / Obs</strong>停下車。",
+      "btn.map":"地図で見る","btn.net":"ネットワーク",
+      "foot.sub":"トゥーロン · メディアテークネットワーク","foot.explore":"見る","foot.elsewhere":"ほかのサイト",
+      "foot.a1":"メディアテークのサイト","foot.a2":"トゥーロン市","foot.a3":"シャリュセ地区",
+      "foot.credits":"非公式の紹介ページです。公開情報をもとに制作しました。写真：© Lisa Ricciotti、© D. Huguenin / Vezzoni &amp; Associés、Enssib、Infociments。",
+      "foot.design":"デザイン＆アートディレクション · <strong>Laurent Pinson</strong>",
+      "foot.copy":"© <span id=\"year\">2026</span> · トゥーロンで心を込めて制作",
+      "top":"ページ上部へ"
     }
   };
 
@@ -1076,11 +1169,12 @@
     fr: {title:"Médiathèque Chalucet — Toulon", desc:"La médiathèque Chalucet, troisième lieu culturel au cœur de Toulon : 4 800 m², un patrimoine hospitalier réinventé par Corinne Vezzoni, un jardin de 20 000 m², des collections et des espaces pour tous."},
     en: {title:"Chalucet Media Library — Toulon", desc:"The Chalucet media library, a third cultural place in the heart of Toulon: 4,800 m², hospital heritage reinvented by Corinne Vezzoni, a 20,000 m² garden, collections and spaces for everyone."},
     ru: {title:"Медиатека Шалюсе — Тулон", desc:"Медиатека Шалюсе — третье культурное место в центре Тулона: 4 800 м², больничное наследие, переосмысленное Коринн Веццони, сад площадью 20 000 м², фонды и пространства для всех."},
-    zh: {title:"沙吕塞媒体图书馆 — 土伦", desc:"沙吕塞媒体图书馆，土伦市中心的第三文化空间：4 800 平方米，由 Corinne Vezzoni 重塑的医疗遗产，20 000 平方米花园，以及面向所有人的馆藏与空间。"}
+    zh: {title:"沙吕塞媒体图书馆 — 土伦", desc:"沙吕塞媒体图书馆，土伦市中心的第三文化空间：4 800 平方米，由 Corinne Vezzoni 重塑的医疗遗产，20 000 平方米花园，以及面向所有人的馆藏与空间。"},
+    ja: {title:"シャリュセメディアテーク — トゥーロン", desc:"トゥーロン中心部にある第三の文化空間、シャリュセメディアテーク。4,800m²、Corinne Vezzoniによる病院遺産の再生、20,000m²の庭園、すべての人のためのコレクションと空間。"}
   };
 
-  var LOCALES = {fr:"fr-FR", en:"en-GB", ru:"ru-RU", zh:"zh-CN"};
-  var KEYS = ["fr","en","ru","zh"];
+  var LOCALES = {fr:"fr-FR", en:"en-GB", ru:"ru-RU", zh:"zh-CN", ja:"ja-JP"};
+  var KEYS = ["fr","en","ru","zh","ja"];
   var LANG_KEY = "chalucet-lang";
   var current = "fr";
 
