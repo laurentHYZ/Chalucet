@@ -47,21 +47,19 @@
   .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.8rem 1.2rem;z-index:999}
   .skip:focus{left:1rem;top:1rem}
 
-  /* ---------- NAV ---------- */
-  .nav{
+  /* ---------- SITE HEADER ---------- */
+  .site-header{
     position:fixed;inset:0 0 auto 0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;gap:1rem;
-    padding:1.1rem var(--pad);
-    transition:background .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease), color .4s;
+    --p:0;
+    padding:calc(1.1rem - var(--p) * .4rem) var(--pad);
+    background:rgba(246,242,234,calc(var(--p) * .92));
+    -webkit-backdrop-filter:blur(calc(var(--p) * 14px));backdrop-filter:blur(calc(var(--p) * 14px));
+    box-shadow:0 1px 0 rgba(25,24,20,calc(var(--p) * .14));
+    transition:color .35s var(--ease);
     color:#fff;
   }
-  .nav.solid{
-    background:rgba(246,242,234,.92);
-    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-    color:var(--ink);
-    padding:.7rem var(--pad);
-    box-shadow:0 1px 0 var(--line);
-  }
+  .site-header.solid{color:var(--ink)}
   .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;letter-spacing:.02em}
   .brand .mark{
     width:34px;height:34px;border:1px solid currentColor;border-radius:50%;
@@ -69,20 +67,20 @@
     letter-spacing:.04em;flex:none;
   }
   .brand span{font-family:var(--serif);font-size:1.02rem;font-weight:500}
-  .nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
-  .nav a.lnk{
+  .site-header .primary-nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+  .site-header .primary-nav a.lnk{
     text-decoration:none;font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;
     font-weight:500;opacity:.85;position:relative;padding-bottom:4px;transition:opacity .3s
   }
-  .nav a.lnk::after{
+  .site-header .primary-nav a.lnk::after{
     content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:currentColor;
     transition:width .45s var(--ease)
   }
-  .nav a.lnk:hover::after,.nav a.lnk.active::after{width:100%}
-  .nav a.lnk.active{opacity:1}
+  .site-header .primary-nav a.lnk:hover::after,.site-header .primary-nav a.lnk.active::after{width:100%}
+  .site-header .primary-nav a.lnk.active{opacity:1}
   .nav-toggle{display:none;background:none;border:0;color:inherit;font:inherit;letter-spacing:.16em;font-size:.7rem;text-transform:uppercase;cursor:pointer;padding:.4rem}
   .nav-end{display:flex;align-items:center;gap:1.2rem;flex:none}
-  .langs{
+  .lang-switcher{
     display:flex;align-items:center;gap:.5rem;
     font-size:.71rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;
     padding:.4rem .8rem;border-radius:100px;
@@ -90,24 +88,24 @@
     -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
     transition:background .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)
   }
-  .nav.solid .langs{background:rgba(25,24,20,.055);border-color:rgba(25,24,20,.22)}
-  .langs button{
+  .site-header.solid .lang-switcher{background:rgba(25,24,20,.055);border-color:rgba(25,24,20,.22)}
+  .lang-switcher button{
     background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;
     cursor:pointer;padding:.12rem .06rem;opacity:.72;border-bottom:1px solid transparent;
     transition:opacity .3s,border-color .3s
   }
-  .langs button:hover{opacity:1}
-  .langs button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
-  .langs button[aria-pressed="true"]{opacity:1;font-weight:600;border-bottom-color:currentColor}
-  .langs .sep{width:1px;height:11px;background:currentColor;opacity:.32}
-  .langs svg{flex:none;opacity:.9;margin-right:.15rem}
-  .langs--foot{
+  .lang-switcher button:hover{opacity:1}
+  .lang-switcher button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+  .lang-switcher button[aria-pressed="true"]{opacity:1;font-weight:600;border-bottom-color:currentColor}
+  .lang-switcher .sep{width:1px;height:11px;background:currentColor;opacity:.32}
+  .lang-switcher svg{flex:none;opacity:.9;margin-right:.15rem}
+  .lang-switcher--foot{
     align-self:flex-start;color:rgba(239,233,221,.8);
     background:rgba(255,255,255,.05);border-color:rgba(239,233,221,.28);
     padding:.42rem .85rem
   }
-  .langs--foot button{opacity:.66}
-  .langs--foot button[aria-pressed="true"]{color:#fff}
+  .lang-switcher--foot button{opacity:.66}
+  .lang-switcher--foot button[aria-pressed="true"]{color:#fff}
   .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--terra);z-index:101;transition:width .1s linear}
 
   /* ---------- HERO ---------- */
@@ -185,7 +183,7 @@
   html[lang="ja"] .drop::first-letter{float:none;font-size:inherit;padding:0;color:inherit}
   html[lang="ru"] .eyebrow,
   html[lang="ru"] .label,
-  html[lang="ru"] .nav a.lnk{letter-spacing:.1em}
+  html[lang="ru"] .site-header .primary-nav a.lnk{letter-spacing:.1em}
   html[lang="ja"]{
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
   }
@@ -401,20 +399,20 @@
     .arch-media .stamp{left:0;bottom:0}
   }
   @media(max-width:900px){
-    .nav ul{
+    .site-header .primary-nav ul{
       position:absolute;top:100%;left:0;right:0;background:var(--paper);
       flex-direction:column;gap:0;padding:0 1.4rem;max-height:0;overflow:hidden;
       transition:max-height .5s var(--ease);box-shadow:0 20px 30px rgba(0,0,0,.08)
     }
-    .nav ul.open{max-height:340px;padding:1rem 1.4rem 1.4rem}
-    .nav ul li a.lnk{color:var(--ink);display:block;padding:.8rem 0;font-size:.78rem}
+    .site-header .primary-nav ul.open{max-height:340px;padding:1rem 1.4rem 1.4rem}
+    .site-header .primary-nav ul li a.lnk{color:var(--ink);display:block;padding:.8rem 0;font-size:.78rem}
     .nav-toggle{display:block}
   }
   @media(max-width:760px){
     body{font-size:16px}
     .nav-end{gap:.7rem}
-    .langs{gap:.35rem;font-size:.66rem;letter-spacing:.08em;padding:.34rem .62rem}
-    .langs .sep{height:10px}
+    .lang-switcher{gap:.35rem;font-size:.66rem;letter-spacing:.08em;padding:.34rem .62rem}
+    .lang-switcher .sep{height:10px}
     .hero h1{font-size:clamp(2.9rem,14vw,4.6rem)}
     .hero-foot{flex-direction:column;align-items:flex-start;gap:1.2rem}
     .stats .row{grid-template-columns:1fr 1fr}
@@ -422,14 +420,13 @@
     .foot-links{gap:2rem}
   }
   @media(max-width:420px){
-    .nav{padding:1rem 1.1rem}
-    .nav.solid{padding:.7rem 1.1rem}
+    .site-header{padding:calc(1rem - var(--p) * .3rem) 1.1rem}
     .brand{gap:.5rem}
     .brand .mark{width:30px;height:30px;font-size:.75rem}
     .brand span{font-size:.95rem}
     .nav-end{gap:.5rem}
-    .langs{padding:.32rem .5rem;font-size:.63rem;letter-spacing:.06em;gap:.26rem}
-    .langs .sep{height:9px}
+    .lang-switcher{padding:.32rem .5rem;font-size:.63rem;letter-spacing:.06em;gap:.26rem}
+    .lang-switcher .sep{height:9px}
     .nav-toggle{padding:.3rem 0;font-size:.63rem;letter-spacing:.1em}
   }
   @media(max-width:340px){
@@ -448,12 +445,12 @@
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
 <div class="progress" id="progress"></div>
 
-<header class="nav" id="nav">
+<header class="site-header" id="nav">
   <a class="brand" href="#top" data-i18n-aria="nav.home" aria-label="Médiathèque Chalucet, accueil">
     <span class="mark">MC</span>
     <span>Chalucet</span>
   </a>
-  <nav aria-label="Navigation principale" data-i18n-aria="nav.primary">
+  <nav class="primary-nav" aria-label="Navigation principale" data-i18n-aria="nav.primary">
     <ul id="menu">
       <li><a class="lnk" href="#lieu" data-i18n="nav.lieu">Le lieu</a></li>
       <li><a class="lnk" href="#architecture" data-i18n="nav.architecture">Architecture</a></li>
@@ -462,7 +459,7 @@
     </ul>
   </nav>
   <div class="nav-end">
-    <div class="langs" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
+    <div class="lang-switcher" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
       <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 2.4 15.4 0 18M12 3c-2.4 2.6-2.4 15.4 0 18"/></svg>
       <button type="button" data-lang="fr" aria-pressed="true" title="Français" lang="fr">FR</button>
       <span class="sep" aria-hidden="true"></span>
@@ -736,7 +733,7 @@
     <p class="credits" data-i18n="foot.credits">Page de présentation non officielle, réalisée à partir d’informations publiques. Photographies : © Lisa Ricciotti, © D. Huguenin / Vezzoni &amp; Associés, Enssib, Infociments.</p>
     <p class="design" data-i18n="foot.design">Design &amp; direction artistique · <strong>Laurent Pinson</strong></p>
     <p data-i18n="foot.copy">© <span id="year">2026</span> · Fait avec soin à Toulon</p>
-    <div class="langs langs--foot" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
+    <div class="lang-switcher lang-switcher--foot" role="group" aria-label="Langue" data-i18n-aria="lang.aria">
       <button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button>
       <span class="sep" aria-hidden="true"></span>
       <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
@@ -1220,7 +1217,7 @@
     var md = document.querySelector('meta[name="description"]');
     if(md) md.setAttribute("content", (META[code] || META.fr).desc);
 
-    var btns = document.querySelectorAll(".langs button");
+    var btns = document.querySelectorAll(".lang-switcher button");
     for(var b=0;b<btns.length;b++){
       btns[b].setAttribute("aria-pressed", btns[b].getAttribute("data-lang") === code ? "true" : "false");
     }
@@ -1250,7 +1247,7 @@
     try { stored = localStorage.getItem(LANG_KEY) || ""; } catch(e){}
     applyLang(q || stored || "fr");
 
-    var btns = document.querySelectorAll(".langs button");
+    var btns = document.querySelectorAll(".lang-switcher button");
     for(var i=0;i<btns.length;i++){
       btns[i].addEventListener("click", function(){
         applyLang(this.getAttribute("data-lang"));
@@ -1266,9 +1263,13 @@
       heroBg = document.getElementById("heroBg"),
       toTop = document.getElementById("toTop");
 
+  var hero = document.getElementById("top");
   function onScroll(){
     var y = window.scrollY || document.documentElement.scrollTop;
-    nav.classList.toggle("solid", y > window.innerHeight * 0.75);
+    /* 0 at the top of the hero, 1 when the hero has scrolled away */
+    var p = Math.min(1, Math.max(0, y / (hero.offsetHeight || window.innerHeight)));
+    nav.style.setProperty("--p", p);
+    nav.classList.toggle("solid", p >= 0.35);
     var max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + "%";
     toTop.classList.toggle("show", y > 900);
@@ -1277,6 +1278,7 @@
     }
   }
   window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
   onScroll();
 
   toTop.addEventListener("click", function(){
@@ -1305,7 +1307,7 @@
     revs.forEach(function(el){ el.classList.add("in"); });
   }
 
-  var links = Array.prototype.slice.call(document.querySelectorAll(".nav a.lnk"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".site-header .primary-nav a.lnk"));
   var sections = links.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
   if("IntersectionObserver" in window){
     var so = new IntersectionObserver(function(entries){
